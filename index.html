@@ -120,14 +120,14 @@
         </div>
       </button>
 
-      <!-- 右側使用者身分與音效切換 -->
+      <!-- 右側使用者身分與音效切換（非答題畫面顯示） -->
       <div id="header-default-actions" class="flex items-center gap-2">
         <button type="button" onclick="focusUsernameInput()" title="點擊切換調度員名稱" class="px-3 py-1.5 rounded-xl bg-slate-900/90 border border-cyan-400/40 hover:border-cyan-300 text-xs font-bold text-cyan-200 flex items-center gap-1.5 transition max-w-[140px] sm:max-w-[200px]">
           <span class="text-yellow-300">👨‍🔬</span>
           <span id="header-username-text" class="truncate">訪客調度員</span>
         </button>
 
-        <button id="btn-db-config" type="button" onclick="openDbConfigModal()" title="填入免費雲端資料庫金鑰與分享網址" class="px-3 py-1.5 rounded-xl bg-slate-900/90 border border-emerald-500/40 hover:border-emerald-300 text-xs font-bold text-emerald-200 transition">
+        <button id="btn-db-config" type="button" onclick="openDbConfigModal()" title="查看或設定雲端資料庫金鑰與分享網址" class="px-3 py-1.5 rounded-xl bg-slate-900/90 border border-emerald-500/40 hover:border-emerald-300 text-xs font-bold text-emerald-200 transition">
           ⚙️ 連線設定
         </button>
 
@@ -156,7 +156,7 @@
   <main class="flex-1 w-full max-w-7xl mx-auto px-4 py-5 sm:py-7">
 
     <!-- =====================================================================
-         畫面 1：首頁主選單（調度員身分設定、模式選擇、全體連線英雄榜）
+         畫面 1：首頁主選單（房間連線、調度員身分設定、模式選擇、英雄榜）
          ===================================================================== -->
     <section id="screen-start" class="space-y-6">
       <!-- 頂部標題與簡介橫幅 -->
@@ -183,13 +183,13 @@
         </div>
       </div>
 
-      <!-- 主雙欄：左側身分與模式選擇 + 右側全體連線英雄榜 -->
+      <!-- 主雙欄：左側身分與模式選擇 + 右側房間調度員英雄榜 -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
-        <!-- 左側 7 欄：調度員身分檔案 + 關卡模式 -->
+        <!-- 左側 7 欄：房間連線 + 調度員身分檔案 + 關卡模式 -->
         <div class="lg:col-span-7 space-y-6">
 
-          <!-- 實驗室房間連線（輸入連線碼加入指定班級房間） -->
+          <!-- 實驗室房間連線（顯示房間名稱，不顯示連線碼） -->
           <div class="neon-panel-magenta rounded-2xl p-5 sm:p-6 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <h2 class="text-base sm:text-lg font-black text-pink-300 glow-magenta flex items-center gap-2">
@@ -205,7 +205,7 @@
                 id="room-code-input"
                 type="text"
                 maxlength="20"
-                placeholder="輸入老師提供的房間連線碼（例：YM301）"
+                placeholder="輸入老師提供的房間連線碼"
                 class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-950/90 border border-slate-700 focus:border-pink-400 focus:outline-none text-sm font-mono uppercase text-white placeholder-slate-500"
               />
               <button
@@ -255,9 +255,9 @@
 
             <div id="user-switch-toast" class="hidden text-xs font-bold text-emerald-300"></div>
 
-            <!-- 同裝置快速切換標籤列 -->
+            <!-- 目前房間／同裝置快速切換標籤列 -->
             <div id="user-chips-wrapper" class="hidden space-y-1.5">
-              <div id="user-chips-label" class="text-[11px] text-slate-400 font-bold">目前房間／同裝置可選調度員（點擊快速切換）：</div>
+              <div id="user-chips-label" class="text-[11px] text-slate-400 font-bold">目前房間可選調度員（點擊快速切換）：</div>
               <div id="user-chips-list" class="flex flex-wrap gap-1.5"></div>
             </div>
 
@@ -331,7 +331,7 @@
           </div>
         </div>
 
-        <!-- 右側 5 欄：全體連線調度員英雄榜 -->
+        <!-- 右側 5 欄：房間全體連線調度員英雄榜 -->
         <div class="lg:col-span-5 neon-panel-magenta rounded-2xl p-5 sm:p-6 space-y-3">
           <div class="flex items-center justify-between gap-2">
             <div class="flex items-center gap-2 flex-wrap">
@@ -367,7 +367,7 @@
          ===================================================================== -->
     <section id="screen-game" class="hidden flex-1 min-h-0 h-full lg:h-auto flex-col justify-between gap-1 lg:space-y-4 overflow-hidden lg:overflow-visible">
 
-      <!-- 頂部狀態 HUD（手機單行緊湊版・已簡化移除等級說明） -->
+      <!-- 頂部狀態 HUD（簡化移除等級說明） -->
       <div class="neon-panel-cyan rounded-xl lg:rounded-2xl px-2 py-1 lg:p-4 space-y-1 lg:space-y-3 shrink-0">
         <div class="flex items-center justify-between gap-1.5">
           <div class="flex items-center gap-2 sm:gap-3 min-w-0">
@@ -411,7 +411,7 @@
             </span>
           </div>
 
-          <!-- Canvas 容器（手機單頁精簡高度、桌面完整高度） -->
+          <!-- Canvas 容器 -->
           <div id="canvas-container" class="relative w-full h-[94px] sm:h-[132px] lg:h-[320px] rounded-lg lg:rounded-xl overflow-hidden border border-slate-700/80 bg-slate-950 shadow-inner">
             <canvas id="electro-canvas"></canvas>
           </div>
@@ -552,7 +552,7 @@
               </button>
             </div>
             <div id="reassign-saved-msg" class="hidden text-[11px] text-emerald-300 font-bold">
-              ✓ 本局成績已同步歸入你的個人帳號與全體英雄榜！
+              ✓ 本局成績已同步歸入你的個人帳號與房間英雄榜！
             </div>
           </div>
 
@@ -579,7 +579,7 @@
         <div class="lg:col-span-5 neon-panel-magenta rounded-2xl p-5 sm:p-6 space-y-3">
           <div class="flex items-center justify-between gap-2">
             <div class="flex items-center gap-2 flex-wrap">
-              <h3 class="text-lg font-black text-pink-300 glow-magenta">🏆 全體調度員英雄榜</h3>
+              <h3 class="text-lg font-black text-pink-300 glow-magenta">🏆 房間調度員英雄榜</h3>
               <span id="result-player-count" class="px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 text-[11px] font-bold">
                 0 人
               </span>
@@ -677,7 +677,7 @@
           <p class="text-xs text-slate-300 leading-relaxed">
             高還原電位陽離子（<strong class="text-yellow-300">Au³⁺ &gt; Ag⁺ &gt; Fe³⁺(變Fe²⁺) &gt; Cu²⁺ &gt; H⁺(強酸)</strong>）&gt;
             <strong class="text-cyan-300">H₂O (產生 H₂ + OH⁻)</strong> &gt;
-            活潑金屬離子 (Zn²⁺, Fe²⁺, Al³⁺, Mg²⁺, Na⁺, Ca²⁺, K⁺ 在水溶液中不析出)。
+            活潑金屬離子 (Zn²⁺, Fe²⁺, Al³⁺, Mg²⁺, Na⁺, Ca⁺, K⁺ 在水溶液中不析出)。
           </p>
         </div>
       </div>
@@ -719,8 +719,8 @@
     <div class="max-w-2xl w-full neon-panel-cyan rounded-2xl p-5 sm:p-6 space-y-4 max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between border-b border-slate-700 pb-3">
         <div>
-          <h3 class="text-lg font-black text-cyan-300">⚙️ 免費雲端資料庫連線設定（跨裝置全班同步）</h3>
-          <p class="text-[11px] text-slate-400 mt-0.5">支援免費版 Firebase Firestore，部署至 GitHub Pages / Netlify 也能即時同步英雄榜</p>
+          <h3 class="text-lg font-black text-cyan-300">⚙️ 雲端資料庫連線設定（跨裝置全班自動同步）</h3>
+          <p class="text-[11px] text-slate-400 mt-0.5">已內建你的 Firebase 金鑰，所有學生開啟網頁即會自動連線同步房間與英雄榜</p>
         </div>
         <button type="button" onclick="closeDbConfigModal()" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200">
           ✕ 關閉
@@ -735,11 +735,10 @@
 
       <!-- 免費申請三步驟說明 -->
       <div class="p-3.5 rounded-xl bg-slate-900/75 border border-slate-700/80 space-y-2 text-xs text-slate-300">
-        <div class="font-black text-yellow-300">📌 免費申請步驟（Firebase Spark 免費方案）：</div>
+        <div class="font-black text-yellow-300">📌 Firebase 後台確認事項（僅需設定一次）：</div>
         <ol class="list-decimal list-inside space-y-1 text-[11px] leading-relaxed">
-          <li>前往 <span class="text-cyan-300 underline">console.firebase.google.com</span> 建立專案，新增「網頁 (&lt;/&gt;)」應用程式並複製 <code class="text-pink-300">firebaseConfig</code>。</li>
-          <li>左側選單進入 <strong>Authentication → Sign-in method</strong>，開啟 <strong>「匿名 (Anonymous)」</strong> 登入。</li>
-          <li>進入 <strong>Firestore Database</strong> 建立資料庫，並在「規則 (Rules)」貼上以下權限後發佈：</li>
+          <li>進入 Firebase Console 的 <strong>Authentication → Sign-in method</strong>，確認已啟用 <strong>「匿名 (Anonymous)」</strong> 登入。</li>
+          <li>進入 <strong>Firestore Database → 規則 (Rules)</strong>，貼上以下讀寫規則並點擊「發佈」：</li>
         </ol>
         <pre class="p-2.5 rounded-lg bg-slate-950 border border-slate-800 font-mono text-[10px] text-emerald-300 overflow-x-auto select-all">rules_version = '2';
 service cloud.firestore {
@@ -755,33 +754,25 @@ service cloud.firestore {
       <div class="space-y-3">
         <div>
           <label for="db-room-input" class="block text-xs font-bold text-cyan-200 mb-1">
-            班級／活動獨立代碼（可自訂不同代碼區隔各班排行榜）：
+            資料庫專案命名空間（App ID）：
           </label>
           <input
             id="db-room-input"
             type="text"
             maxlength="40"
             value="yangming-electro-king"
-            placeholder="例：yangming-301"
+            placeholder="例：yangming-electro-king"
             class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 focus:border-cyan-400 focus:outline-none text-xs font-mono text-white"
           />
         </div>
 
         <div>
           <label for="db-config-textarea" class="block text-xs font-bold text-cyan-200 mb-1">
-            貼上你的 <code class="text-pink-300">firebaseConfig</code> 內容（支援直接貼上整段 JS 物件或 JSON）：
+            目前使用的 <code class="text-pink-300">firebaseConfig</code> 金鑰（可直接替換測試）：
           </label>
           <textarea
             id="db-config-textarea"
             rows="6"
-            placeholder='{
-  apiKey: "AIzaSy...",
-  authDomain: "your-project.firebaseapp.com",
-  projectId: "your-project",
-  storageBucket: "your-project.appspot.com",
-  messagingSenderId: "123456789",
-  appId: "1:123456789:web:abcdef"
-}'
             class="w-full p-3 rounded-xl bg-slate-950 border border-slate-700 focus:border-cyan-400 focus:outline-none text-xs font-mono text-cyan-100 placeholder-slate-600"
           ></textarea>
         </div>
@@ -1008,7 +999,7 @@ service cloud.firestore {
   </div>
 
   <!-- =====================================================================
-       核心腳本模組（Firebase 即時多人榜單 + 32 題題庫 + 寫實電解槽渲染引擎）
+       核心腳本模組（Firebase 自動連線多人榜單 + 32 題題庫 + 寫實電解槽渲染引擎）
        ===================================================================== -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
@@ -1031,9 +1022,2249 @@ service cloud.firestore {
     };
 
     /* =========================================================================
-     * 1. 全域常數、雲端多人同步與 Web Audio API 精簡回饋音效系統
+     * 1. 全域常數、房間與多人雲端同步狀態管理
      * ========================================================================= */
-// ... existing code ... -->
+    const DEFAULT_ROOM_CODE = "PUBLIC";
+    const DEFAULT_ROOM_NAME = "公開實驗大廳";
+    const COLLECTION_LEADERBOARD = "ym_electro_leaderboard";
+    const COLLECTION_ROOMS = "ym_electro_rooms";
+
+    const STORAGE_PROFILES_KEY = "ym_electro_profiles_v3";
+    const STORAGE_ACTIVE_NAME_KEY = "ym_electro_active_name_v3";
+    const STORAGE_ACTIVE_ROOM_KEY = "ym_electro_active_room_v3";
+    const STORAGE_ROOMS_KEY = "ym_electro_rooms_v3";
+    const STORAGE_ADMIN_PWD_KEY = "ym_electro_admin_pwd_v3";
+    const STORAGE_CUSTOM_FB_KEY = "ym_electro_custom_fb_v3";
+
+    let db = null;
+    let auth = null;
+    let currentAuthUid = null;
+    let isCloudConnected = false;
+    let activeAppId = CUSTOM_APP_ID;
+    let runtimeCustomSetup = null;
+    let unsubscribeLeaderboard = null;
+    let unsubscribeRooms = null;
+
+    let currentRoomCode = DEFAULT_ROOM_CODE;
+    let currentLeaderboardSort = "best";
+    let adminAuthenticated = false;
+    let adminPasswordCache = null;
+    let adminSelectedRoomCode = DEFAULT_ROOM_CODE;
+    let adminScoreScope = "room";
+
+    // 全體雲端或本機戰績 Map：key = docId (roomCode__normalizedName)
+    const allCloudRecords = new Map();
+    // 全體房間 Map：key = roomCode
+    const allCloudRooms = new Map();
+    allCloudRooms.set(DEFAULT_ROOM_CODE, {
+      code: DEFAULT_ROOM_CODE,
+      name: DEFAULT_ROOM_NAME,
+      createdAt: 0
+    });
+
+    /* =========================================================================
+     * 2. Web Audio API 精簡回饋音效系統
+     * ========================================================================= */
+    const SoundFX = {
+      enabled: true,
+      ctx: null,
+      ensureContext() {
+        if (!this.enabled) return null;
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) this.ctx = new AudioCtx();
+        }
+        if (this.ctx && this.ctx.state === "suspended") {
+          this.ctx.resume().catch(() => {});
+        }
+        return this.ctx;
+      },
+      playTone(freq, duration = 0.12, type = "sine", gainVal = 0.14, delay = 0) {
+        const ctx = this.ensureContext();
+        if (!ctx) return;
+        try {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+          gain.gain.setValueAtTime(gainVal, ctx.currentTime + delay);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + duration);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + delay);
+          osc.stop(ctx.currentTime + delay + duration);
+        } catch (e) {
+          // 忽略自動播放限制
+        }
+      },
+      click() {
+        this.playTone(540, 0.06, "triangle", 0.1);
+      },
+      correct() {
+        this.playTone(523.25, 0.11, "triangle", 0.15, 0);
+        this.playTone(659.25, 0.11, "triangle", 0.15, 0.08);
+        this.playTone(783.99, 0.18, "triangle", 0.16, 0.16);
+      },
+      wrong() {
+        this.playTone(210, 0.18, "sawtooth", 0.14, 0);
+        this.playTone(155, 0.25, "sawtooth", 0.14, 0.14);
+      },
+      finish() {
+        this.playTone(523.25, 0.12, "triangle", 0.15, 0);
+        this.playTone(659.25, 0.12, "triangle", 0.15, 0.1);
+        this.playTone(783.99, 0.12, "triangle", 0.15, 0.2);
+        this.playTone(1046.5, 0.28, "triangle", 0.18, 0.3);
+      }
+    };
+
+    window.toggleSound = function () {
+      SoundFX.enabled = !SoundFX.enabled;
+      const btn = document.getElementById("btn-sound");
+      if (btn) {
+        btn.textContent = SoundFX.enabled ? "🔊 音效" : "🔇 靜音";
+      }
+      if (SoundFX.enabled) SoundFX.click();
+    };
+
+    /* =========================================================================
+     * 3. 高三選修化學電解完整題庫（LV1～LV4 共 32 題）
+     * ========================================================================= */
+    const QUESTION_BANK = [
+      // ---------------- LV1：熔融態電解（8 題） ----------------
+      {
+        id: "lv1_1",
+        level: 1,
+        electrolyte: "熔融 NaCl(l)",
+        condition: "801°C 高溫熔融・無水環境",
+        anodeMat: "石墨 (C) 惰性電極",
+        cathodeMat: "鐵 (Fe) 陰極",
+        anodeCorrect: "Cl₂(g)",
+        cathodeCorrect: "Na(l)",
+        anodeOptions: ["Cl₂(g)", "O₂(g)", "Na⁺(l)", "H₂(g)"],
+        cathodeOptions: ["Na(l)", "H₂(g)", "Cl₂(g)", "NaOH(l)"],
+        anodeEq: "2Cl⁻(l) → Cl₂(g) + 2e⁻",
+        cathodeEq: "Na⁺(l) + e⁻ → Na(l)",
+        explanation: "熔融態完全無水，陰離子 Cl⁻ 直接於陽極氧化為氯氣，陽離子 Na⁺ 直接於陰極還原為熔融金屬鈉。",
+        visual: { liquidColor: "rgba(251, 146, 60, 0.35)", anodeGas: "#a3e635", cathodeGas: null, cathodePlate: "#e2e8f0", anodeDissolve: false }
+      },
+      {
+        id: "lv1_2",
+        level: 1,
+        electrolyte: "熔融 Al₂O₃(l)（溶於冰晶石 Na₃AlF₆）",
+        condition: "約 950°C 霍爾－埃魯法煉鋁",
+        anodeMat: "石墨 (C) 電極",
+        cathodeMat: "石墨 (C) 內襯陰極",
+        anodeCorrect: "O₂(g)（進而與碳反應生 CO₂）",
+        cathodeCorrect: "Al(l)",
+        anodeOptions: ["O₂(g)（進而與碳反應生 CO₂）", "F₂(g)", "Al³⁺(l)", "H₂(g)"],
+        cathodeOptions: ["Al(l)", "Na(l)", "H₂(g)", "O₂(g)"],
+        anodeEq: "2O²⁻(l) → O₂(g) + 4e⁻",
+        cathodeEq: "Al³⁺(l) + 3e⁻ → Al(l)",
+        explanation: "冰晶石僅作助熔劑降低熔點，實際電解為 O²⁻ 在陽極氧化生 O₂（高溫下會消耗碳陽極生成 CO₂），Al³⁺ 在陰極還原得純鋁。",
+        visual: { liquidColor: "rgba(249, 115, 22, 0.38)", anodeGas: "#f8fafc", cathodeGas: null, cathodePlate: "#cbd5e1", anodeDissolve: true }
+      },
+      {
+        id: "lv1_3",
+        level: 1,
+        electrolyte: "熔融 MgCl₂(l)",
+        condition: "714°C 無水高溫熔融",
+        anodeMat: "石墨 (C) 惰性電極",
+        cathodeMat: "鋼鐵 (Fe) 陰極",
+        anodeCorrect: "Cl₂(g)",
+        cathodeCorrect: "Mg(l)",
+        anodeOptions: ["Cl₂(g)", "O₂(g)", "Mg(l)", "HCl(g)"],
+        cathodeOptions: ["Mg(l)", "H₂(g)", "Cl₂(g)", "MgO(s)"],
+        anodeEq: "2Cl⁻(l) → Cl₂(g) + 2e⁻",
+        cathodeEq: "Mg²⁺(l) + 2e⁻ → Mg(l)",
+        explanation: "工業製鎂採用無水熔融 MgCl₂ 電解，無水分子競爭，陰極直接析出金屬鎂，陽極產生氯氣。",
+        visual: { liquidColor: "rgba(253, 186, 116, 0.32)", anodeGas: "#bef264", cathodeGas: null, cathodePlate: "#e2e8f0", anodeDissolve: false }
+      },
+      {
+        id: "lv1_4",
+        level: 1,
+        electrolyte: "熔融 NaOH(l)（卡斯納法）",
+        condition: "320°C 熔融氫氧化鈉",
+        anodeMat: "鎳 (Ni) 惰性電極",
+        cathodeMat: "鐵 (Fe) 陰極",
+        anodeCorrect: "O₂(g) + H₂O(g)",
+        cathodeCorrect: "Na(l)",
+        anodeOptions: ["O₂(g) + H₂O(g)", "H₂(g)", "Na(l)", "CO₂(g)"],
+        cathodeOptions: ["Na(l)", "H₂(g)", "O₂(g)", "Na₂O(s)"],
+        anodeEq: "4OH⁻(l) → O₂(g) + 2H₂O(g) + 4e⁻",
+        cathodeEq: "Na⁺(l) + e⁻ → Na(l)",
+        explanation: "熔融 NaOH 中陽離子僅有 Na⁺，故陰極還原得金屬鈉；陽極 OH⁻ 失去電子氧化產生氧氣與水蒸氣。",
+        visual: { liquidColor: "rgba(251, 191, 36, 0.28)", anodeGas: "#38bdf8", cathodeGas: null, cathodePlate: "#f1f5f9", anodeDissolve: false }
+      },
+      {
+        id: "lv1_5",
+        level: 1,
+        electrolyte: "熔融 PbBr₂(l)",
+        condition: "373°C 熔融溴化鉛",
+        anodeMat: "石墨 (C) 惰性電極",
+        cathodeMat: "石墨 (C) 惰性電極",
+        anodeCorrect: "Br₂(g)",
+        cathodeCorrect: "Pb(l)",
+        anodeOptions: ["Br₂(g)", "O₂(g)", "Pb(l)", "H₂(g)"],
+        cathodeOptions: ["Pb(l)", "H₂(g)", "Br₂(g)", "PbO(s)"],
+        anodeEq: "2Br⁻(l) → Br₂(g) + 2e⁻",
+        cathodeEq: "Pb²⁺(l) + 2e⁻ → Pb(l)",
+        explanation: "熔融 PbBr₂ 陽極產生紅棕色溴蒸氣 Br₂(g)，陰極則析出銀灰色熔融金屬鉛 Pb(l)。",
+        visual: { liquidColor: "rgba(245, 158, 11, 0.34)", anodeGas: "#fb7185", cathodeGas: null, cathodePlate: "#94a3b8", anodeDissolve: false }
+      },
+      {
+        id: "lv1_6",
+        level: 1,
+        electrolyte: "熔融 CaCl₂(l)",
+        condition: "772°C 無水高溫熔融",
+        anodeMat: "石墨 (C) 惰性電極",
+        cathodeMat: "鐵 (Fe) 陰極",
+        anodeCorrect: "Cl₂(g)",
+        cathodeCorrect: "Ca(l)",
+        anodeOptions: ["Cl₂(g)", "O₂(g)", "Ca(l)", "H₂(g)"],
+        cathodeOptions: ["Ca(l)", "H₂(g)", "Ca(OH)₂", "Cl₂(g)"],
+        anodeEq: "2Cl⁻(l) → Cl₂(g) + 2e⁻",
+        cathodeEq: "Ca²⁺(l) + 2e⁻ → Ca(l)",
+        explanation: "無水熔融狀態下，Ca²⁺ 可直接於陰極獲得電子還原為金屬鈣，Cl⁻ 於陽極氧化為氯氣。",
+        visual: { liquidColor: "rgba(251, 146, 60, 0.3)", anodeGas: "#a3e635", cathodeGas: null, cathodePlate: "#e2e8f0", anodeDissolve: false }
+      },
+      {
+        id: "lv1_7",
+        level: 1,
+        electrolyte: "熔融 KI(l)",
+        condition: "681°C 無水高溫熔融",
+        anodeMat: "石墨 (C) 惰性電極",
+        cathodeMat: "石墨 (C) 惰性電極",
+        anodeCorrect: "I₂(g)",
+        cathodeCorrect: "K(l)",
+        anodeOptions: ["I₂(g)", "O₂(g)", "K(l)", "H₂(g)"],
+        cathodeOptions: ["K(l)", "H₂(g)", "KOH", "I₂(g)"],
+        anodeEq: "2I⁻(l) → I₂(g) + 2e⁻",
+        cathodeEq: "K⁺(l) + e⁻ → K(l)",
+        explanation: "高溫熔融態無水干擾，陽極釋出紫色碘蒸氣 I₂(g)，陰極還原得到熔融金屬鉀 K(l)。",
+        visual: { liquidColor: "rgba(232, 121, 249, 0.3)", anodeGas: "#c084fc", cathodeGas: null, cathodePlate: "#e2e8f0", anodeDissolve: false }
+      },
+      {
+        id: "lv1_8",
+        level: 1,
+        electrolyte: "熔融 LiH(l)",
+        condition: "692°C 熔融氫化鋰（離子晶體）",
+        anodeMat: "鐵 (Fe) 惰性電極",
+        cathodeMat: "鐵 (Fe) 惰性電極",
+        anodeCorrect: "H₂(g)",
+        cathodeCorrect: "Li(l)",
+        anodeOptions: ["H₂(g)", "O₂(g)", "Li(l)", "H₂O(g)"],
+        cathodeOptions: ["Li(l)", "H₂(g)", "LiOH", "O₂(g)"],
+        anodeEq: "2H⁻(l) → H₂(g) + 2e⁻",
+        cathodeEq: "Li⁺(l) + e⁻ → Li(l)",
+        explanation: "LiH 為離子化合物，由 Li⁺ 與氫負離子 H⁻ 組成！因此陽極是 H⁻ 氧化產生 H₂(g)，陰極是 Li⁺ 還原得金屬鋰。",
+        visual: { liquidColor: "rgba(244, 114, 182, 0.28)", anodeGas: "#f472b6", cathodeGas: null, cathodePlate: "#f8fafc", anodeDissolve: false }
+      },
+
+      // ---------------- LV2：惰性電極水溶液（8 題） ----------------
+      {
+        id: "lv2_1",
+        level: 2,
+        electrolyte: "Na₂SO₄(aq) 硫酸鈉水溶液",
+        condition: "25°C 1.0 M 中性水溶液",
+        anodeMat: "白金 (Pt) 惰性電極",
+        cathodeMat: "白金 (Pt) 惰性電極",
+        anodeCorrect: "O₂(g)",
+        cathodeCorrect: "H₂(g)",
+        anodeOptions: ["O₂(g)", "SO₂(g)", "S₂O₈²⁻", "H₂(g)"],
+        cathodeOptions: ["H₂(g)", "Na(s)", "O₂(g)", "SO₂(g)"],
+        anodeEq: "2H₂O(l) → O₂(g) + 4H⁺(aq) + 4e⁻",
+        cathodeEq: "2H₂O(l) + 2e⁻ → H₂(g) + 2OH⁻(aq)",
+        explanation: "Na⁺ 還原電位低於水、SO₄²⁻ 氧化電位高於水，兩極均為水分子放電，實質為電解水（陽極 O₂、陰極 H₂）。",
+        visual: { liquidColor: "rgba(56, 189, 248, 0.22)", anodeGas: "#38bdf8", cathodeGas: "#f472b6", cathodePlate: null, anodeDissolve: false }
+      },
+      {
+        id: "lv2_2",
+        level: 2,
+        electrolyte: "CuSO₄(aq) 硫酸銅水溶液",
+        condition: "25°C 1.0 M 藍色溶液",
+        anodeMat: "石墨 (C) 惰性電極",
+        cathodeMat: "石墨 (C) 惰性電極",
+        anodeCorrect: "O₂(g)",
+        cathodeCorrect: "Cu(s)",
+        anodeOptions: ["O₂(g)", "SO₂(g)", "Cu²⁺(aq)", "H₂(g)"],
+        cathodeOptions: ["Cu(s)", "H₂(g)", "O₂(g)", "SO₂(g)"],
+        anodeEq: "2H₂O(l) → O₂(g) + 4H⁺(aq) + 4e⁻",
+        cathodeEq: "Cu²⁺(aq) + 2e⁻ → Cu(s)",
+        explanation: "Cu²⁺ 還原電位高於水，優先於陰極析出紅棕色金屬銅；SO₄²⁻ 不放電，陽極由水氧化生 O₂（溶液漸呈酸性且藍色變淡）。",
+        visual: { liquidColor: "rgba(14, 165, 233, 0.45)", anodeGas: "#38bdf8", cathodeGas: null, cathodePlate: "#ea580c", anodeDissolve: false }
+      },
+      {
+        id: "lv2_3",
+        level: 2,
+        electrolyte: "AgNO₃(aq) 硝酸銀水溶液",
+        condition: "25°C 0.5 M 無色溶液",
+        anodeMat: "白金 (Pt) 惰性電極",
+        cathodeMat: "白金 (Pt) 惰性電極",
+        anodeCorrect: "O₂(g)",
+        cathodeCorrect: "Ag(s)",
+        anodeOptions: ["O₂(g)", "NO₂(g)", "NO(g)", "H₂(g)"],
+        cathodeOptions: ["Ag(s)", "H₂(g)", "O₂(g)", "NH₃(g)"],
+        anodeEq: "2H₂O(l) → O₂(g) + 4H⁺(aq) + 4e⁻",
+        cathodeEq: "Ag⁺(aq) + e⁻ → Ag(s)",
+        explanation: "Ag⁺ 極易還原，於陰極析出銀白色金屬銀；NO₃⁻ 為最高價含氧酸根不放電，陽極由水氧化產生 O₂。",
+        visual: { liquidColor: "rgba(148, 163, 184, 0.2)", anodeGas: "#38bdf8", cathodeGas: null, cathodePlate: "#f8fafc", anodeDissolve: false }
+      },
+      {
+        id: "lv2_4",
+        level: 2,
+        electrolyte: "H₂SO₄(aq) 稀硫酸水溶液",
+        condition: "25°C 0.5 M 酸性溶液",
+        anodeMat: "白金 (Pt) 惰性電極",
+        cathodeMat: "白金 (Pt) 惰性電極",
+        anodeCorrect: "O₂(g)",
+        cathodeCorrect: "H₂(g)",
+        anodeOptions: ["O₂(g)", "SO₂(g)", "H₂(g)", "SO₃(g)"],
+        cathodeOptions: ["H₂(g)", "O₂(g)", "S(s)", "H₂S(g)"],
+        anodeEq: "2H₂O(l) → O₂(g) + 4H⁺(aq) + 4e⁻",
+        cathodeEq: "2H⁺(aq) + 2e⁻ → H₂(g)",
+        explanation: "稀硫酸電解中，陰極 H⁺ 還原為 H₂，陽極水分子氧化為 O₂，總反應相當於電解水（硫酸濃度隨之上升）。",
+        visual: { liquidColor: "rgba(56, 189, 248, 0.2)", anodeGas: "#38bdf8", cathodeGas: "#f472b6", cathodePlate: null, anodeDissolve: false }
+      },
+      {
+        id: "lv2_5",
+        level: 2,
+        electrolyte: "NaOH(aq) 氫氧化鈉水溶液",
+        condition: "25°C 1.0 M 鹼性溶液",
+        anodeMat: "白金 (Pt) 惰性電極",
+        cathodeMat: "白金 (Pt) 惰性電極",
+        anodeCorrect: "O₂(g)",
+        cathodeCorrect: "H₂(g)",
+        anodeOptions: ["O₂(g)", "H₂(g)", "Na(s)", "CO₂(g)"],
+        cathodeOptions: ["H₂(g)", "Na(s)", "O₂(g)", "Na₂O(s)"],
+        anodeEq: "4OH⁻(aq) → O₂(g) + 2H₂O(l) + 4e⁻",
+        cathodeEq: "2H₂O(l) + 2e⁻ → H₂(g) + 2OH⁻(aq)",
+        explanation: "鹼性水溶液中陽極 OH⁻ 氧化生 O₂，陰極 H₂O 還原生 H₂，總反應同樣為電解水（NaOH 濃度變濃）。",
+        visual: { liquidColor: "rgba(34, 211, 238, 0.22)", anodeGas: "#38bdf8", cathodeGas: "#f472b6", cathodePlate: null, anodeDissolve: false }
+      },
+      {
+        id: "lv2_6",
+        level: 2,
+        electrolyte: "KI(aq) 碘化鉀水溶液",
+        condition: "25°C 0.5 M（滴有酚酞指示劑）",
+        anodeMat: "石墨 (C) 惰性電極",
+        cathodeMat: "石墨 (C) 惰性電極",
+        anodeCorrect: "I₂(s)（溶於 KI 呈黃褐色 I₃⁻）",
+        cathodeCorrect: "H₂(g)（溶液變粉紅色）",
+        anodeOptions: ["I₂(s)（溶於 KI 呈黃褐色 I₃⁻）", "O₂(g)", "K(s)", "H₂(g)"],
+        cathodeOptions: ["H₂(g)（溶液變粉紅色）", "K(s)", "I₂(s)", "O₂(g)"],
+        anodeEq: "2I⁻(aq) → I₂(s) + 2e⁻",
+        cathodeEq: "2H₂O(l) + 2e⁻ → H₂(g) + 2OH⁻(aq)",
+        explanation: "I⁻ 比水更容易失去電子，故陽極產生 I₂ 呈現黃褐色；K⁺ 在水溶液中不析出，陰極水還原產生 H₂ 與 OH⁻（使酚酞變紅）。",
+        visual: { liquidColor: "rgba(217, 119, 6, 0.35)", anodeGas: null, cathodeGas: "#f472b6", cathodePlate: null, anodeDissolve: false }
+      },
+      {
+        id: "lv2_7",
+        level: 2,
+        electrolyte: "NaBr(aq) 溴化鈉水溶液",
+        condition: "25°C 1.0 M 無色水溶液",
+        anodeMat: "石墨 (C) 惰性電極",
+        cathodeMat: "石墨 (C) 惰性電極",
+        anodeCorrect: "Br₂(l)（水溶液呈紅棕色）",
+        cathodeCorrect: "H₂(g)",
+        anodeOptions: ["Br₂(l)（水溶液呈紅棕色）", "O₂(g)", "Na(s)", "H₂(g)"],
+        cathodeOptions: ["H₂(g)", "Na(s)", "Br₂(l)", "O₂(g)"],
+        anodeEq: "2Br⁻(aq) → Br₂(l) + 2e⁻",
+        cathodeEq: "2H₂O(l) + 2e⁻ → H₂(g) + 2OH⁻(aq)",
+        explanation: "Br⁻ 氧化順序優於 H₂O，故陽極產生紅棕色液態溴 Br₂；陰極則由水還原產生 H₂ 與 OH⁻。",
+        visual: { liquidColor: "rgba(225, 29, 72, 0.3)", anodeGas: null, cathodeGas: "#f472b6", cathodePlate: null, anodeDissolve: false }
+      },
+      {
+        id: "lv2_8",
+        level: 2,
+        electrolyte: "KF(aq) 氟化鉀水溶液",
+        condition: "25°C 1.0 M 水溶液",
+        anodeMat: "白金 (Pt) 惰性電極",
+        cathodeMat: "白金 (Pt) 惰性電極",
+        anodeCorrect: "O₂(g)",
+        cathodeCorrect: "H₂(g)",
+        anodeOptions: ["O₂(g)", "F₂(g)", "K(s)", "HF(g)"],
+        cathodeOptions: ["H₂(g)", "K(s)", "F₂(g)", "O₂(g)"],
+        anodeEq: "2H₂O(l) → O₂(g) + 4H⁺(aq) + 4e⁻",
+        cathodeEq: "2H₂O(l) + 2e⁻ → H₂(g) + 2OH⁻(aq)",
+        explanation: "F⁻ 為電負度最強元素之陰離子，水溶液中絕對無法被氧化為 F₂，故陽極由水氧化生成 O₂，陰極生成 H₂。",
+        visual: { liquidColor: "rgba(56, 189, 248, 0.22)", anodeGas: "#38bdf8", cathodeGas: "#f472b6", cathodePlate: null, anodeDissolve: false }
+      },
+
+      // ---------------- LV3：活性電極陷阱（8 題） ----------------
+      {
+        id: "lv3_1",
+        level: 3,
+        electrolyte: "CuSO₄(aq) 硫酸銅水溶液",
+        condition: "25°C 粗銅精煉／電鍍銅實驗",
+        anodeMat: "銅片 (Cu) 活性電極",
+        cathodeMat: "銅片 (Cu) 電極",
+        anodeCorrect: "Cu²⁺(aq)（銅陽極溶解）",
+        cathodeCorrect: "Cu(s)（陰極析出純銅）",
+        anodeOptions: ["Cu²⁺(aq)（銅陽極溶解）", "O₂(g)", "SO₂(g)", "H₂(g)"],
+        cathodeOptions: ["Cu(s)（陰極析出純銅）", "H₂(g)", "O₂(g)", "Cu²⁺(aq)"],
+        anodeEq: "Cu(s) → Cu²⁺(aq) + 2e⁻",
+        cathodeEq: "Cu²⁺(aq) + 2e⁻ → Cu(s)",
+        explanation: "陽極為活性電極 Cu，金屬銅比 H₂O 與 SO₄²⁻ 更容易氧化，因此陽極銅溶解進入溶液，陰極 Cu²⁺ 還原析出，溶液 [Cu²⁺] 濃度維持不變！",
+        visual: { liquidColor: "rgba(14, 165, 233, 0.48)", anodeGas: null, cathodeGas: null, cathodePlate: "#ea580c", anodeDissolve: true }
+      },
+      {
+        id: "lv3_2",
+        level: 3,
+        electrolyte: "AgNO₃(aq) 硝酸銀水溶液",
+        condition: "25°C 鐵湯匙電鍍銀實驗",
+        anodeMat: "純銀棒 (Ag) 活性電極",
+        cathodeMat: "鐵湯匙 (Fe) 被鍍物",
+        anodeCorrect: "Ag⁺(aq)（銀陽極溶解）",
+        cathodeCorrect: "Ag(s)（鍍上銀層）",
+        anodeOptions: ["Ag⁺(aq)（銀陽極溶解）", "O₂(g)", "NO₂(g)", "Fe²⁺(aq)"],
+        cathodeOptions: ["Ag(s)（鍍上銀層）", "H₂(g)", "Fe(s)", "O₂(g)"],
+        anodeEq: "Ag(s) → Ag⁺(aq) + e⁻",
+        cathodeEq: "Ag⁺(aq) + e⁻ → Ag(s)",
+        explanation: "電鍍時「鍍層金屬（純銀）接正極作陽極」溶解補充 Ag⁺，「被鍍物（鐵湯匙）接負極作陰極」使 Ag⁺ 還原附著其上。",
+        visual: { liquidColor: "rgba(203, 213, 225, 0.22)", anodeGas: null, cathodeGas: null, cathodePlate: "#f8fafc", anodeDissolve: true }
+      },
+      {
+        id: "lv3_3",
+        level: 3,
+        electrolyte: "Na₂SO₄(aq) 硫酸鈉水溶液",
+        condition: "25°C 1.0 M 中性水溶液",
+        anodeMat: "銅棒 (Cu) 活性電極",
+        cathodeMat: "白金 (Pt) 惰性電極",
+        anodeCorrect: "Cu²⁺(aq)（銅陽極氧化溶解）",
+        cathodeCorrect: "H₂(g)",
+        anodeOptions: ["Cu²⁺(aq)（銅陽極氧化溶解）", "O₂(g)", "SO₂(g)", "H₂(g)"],
+        cathodeOptions: ["H₂(g)", "Cu(s)（初期）", "Na(s)", "O₂(g)"],
+        anodeEq: "Cu(s) → Cu²⁺(aq) + 2e⁻",
+        cathodeEq: "2H₂O(l) + 2e⁻ → H₂(g) + 2OH⁻(aq)",
+        explanation: "關鍵陷阱！雖然電解質是 Na₂SO₄，但陽極使用活性電極 Cu，故陽極優先由 Cu 氧化為 Cu²⁺（溶液漸變藍），陰極仍由水還原產生 H₂。",
+        visual: { liquidColor: "rgba(56, 189, 248, 0.34)", anodeGas: null, cathodeGas: "#f472b6", cathodePlate: null, anodeDissolve: true }
+      },
+      {
+        id: "lv3_4",
+        level: 3,
+        electrolyte: "NiSO₄(aq) 硫酸鎳水溶液",
+        condition: "25°C 金屬表面電鍍鎳",
+        anodeMat: "純鎳板 (Ni) 活性電極",
+        cathodeMat: "銅片 (Cu) 被鍍物",
+        anodeCorrect: "Ni²⁺(aq)（鎳陽極溶解）",
+        cathodeCorrect: "Ni(s)（陰極鍍鎳）",
+        anodeOptions: ["Ni²⁺(aq)（鎳陽極溶解）", "O₂(g)", "SO₂(g)", "Cu²⁺(aq)"],
+        cathodeOptions: ["Ni(s)（陰極鍍鎳）", "H₂(g)", "O₂(g)", "Cu(s)"],
+        anodeEq: "Ni(s) → Ni²⁺(aq) + 2e⁻",
+        cathodeEq: "Ni²⁺(aq) + 2e⁻ → Ni(s)",
+        explanation: "電鍍鎳時陽極為純鎳板氧化溶解為 Ni²⁺，陰極則將溶液中的 Ni²⁺ 還原為金屬鎳鍍層。",
+        visual: { liquidColor: "rgba(16, 185, 129, 0.32)", anodeGas: null, cathodeGas: null, cathodePlate: "#cbd5e1", anodeDissolve: true }
+      },
+      {
+        id: "lv3_5",
+        level: 3,
+        electrolyte: "ZnSO₄(aq) 硫酸鋅水溶液",
+        condition: "25°C 1.0 M 鍍鋅實驗",
+        anodeMat: "純鋅板 (Zn) 活性電極",
+        cathodeMat: "鐵片 (Fe) 被鍍物",
+        anodeCorrect: "Zn²⁺(aq)（鋅陽極溶解）",
+        cathodeCorrect: "Zn(s)（陰極鍍鋅）",
+        anodeOptions: ["Zn²⁺(aq)（鋅陽極溶解）", "O₂(g)", "Fe²⁺(aq)", "SO₂(g)"],
+        cathodeOptions: ["Zn(s)（陰極鍍鋅）", "Fe(s)", "O₂(g)", "SO₂(g)"],
+        anodeEq: "Zn(s) → Zn²⁺(aq) + 2e⁻",
+        cathodeEq: "Zn²⁺(aq) + 2e⁻ → Zn(s)",
+        explanation: "控制電流密度與高濃度 ZnSO₄ 條件下，鋅陽極溶解為 Zn²⁺，陰極鐵片表面析出鍍鋅層。",
+        visual: { liquidColor: "rgba(148, 163, 184, 0.25)", anodeGas: null, cathodeGas: null, cathodePlate: "#cbd5e1", anodeDissolve: true }
+      },
+      {
+        id: "lv3_6",
+        level: 3,
+        electrolyte: "CuSO₄(aq) 硫酸銅水溶液",
+        condition: "25°C 電極極性接反測試",
+        anodeMat: "白金 (Pt) 惰性電極",
+        cathodeMat: "銅片 (Cu) 電極",
+        anodeCorrect: "O₂(g)（Pt 為陽極不溶解）",
+        cathodeCorrect: "Cu(s)（Cu²⁺ 鍍在銅片上）",
+        anodeOptions: ["O₂(g)（Pt 為陽極不溶解）", "Cu²⁺(aq)", "Pt²⁺(aq)", "H₂(g)"],
+        cathodeOptions: ["Cu(s)（Cu²⁺ 鍍在銅片上）", "H₂(g)", "O₂(g)", "Cu²⁺(aq)"],
+        anodeEq: "2H₂O(l) → O₂(g) + 4H⁺(aq) + 4e⁻",
+        cathodeEq: "Cu²⁺(aq) + 2e⁻ → Cu(s)",
+        explanation: "活性電極只有在「接正極（當陽極）」時才會發生氧化溶解！當銅片接負極（當陰極）時不會溶解，反而是溶液中的 Cu²⁺ 還原析出在銅片上。",
+        visual: { liquidColor: "rgba(14, 165, 233, 0.45)", anodeGas: "#38bdf8", cathodeGas: null, cathodePlate: "#ea580c", anodeDissolve: false }
+      },
+      {
+        id: "lv3_7",
+        level: 3,
+        electrolyte: "NaCl(aq) 氯化鈉水溶液",
+        condition: "25°C 1.0 M 水溶液",
+        anodeMat: "鐵棒 (Fe) 活性電極",
+        cathodeMat: "石墨 (C) 惰性電極",
+        anodeCorrect: "Fe²⁺(aq)（鐵陽極氧化溶解）",
+        cathodeCorrect: "H₂(g)",
+        anodeOptions: ["Fe²⁺(aq)（鐵陽極氧化溶解）", "Cl₂(g)", "O₂(g)", "Fe³⁺(aq)"],
+        cathodeOptions: ["H₂(g)", "Na(s)", "Fe(s)", "Cl₂(g)"],
+        anodeEq: "Fe(s) → Fe²⁺(aq) + 2e⁻",
+        cathodeEq: "2H₂O(l) + 2e⁻ → H₂(g) + 2OH⁻(aq)",
+        explanation: "活性金屬 Fe 的氧化趨勢大於 Cl⁻ 與 H₂O，故陽極鐵棒溶解成 Fe²⁺，不會產生 Cl₂ 或 O₂；陰極由水還原產生 H₂。",
+        visual: { liquidColor: "rgba(163, 230, 53, 0.25)", anodeGas: null, cathodeGas: "#f472b6", cathodePlate: null, anodeDissolve: true }
+      },
+      {
+        id: "lv3_8",
+        level: 3,
+        electrolyte: "AgNO₃(aq) 硝酸銀水溶液",
+        condition: "25°C 0.5 M 水溶液",
+        anodeMat: "銅片 (Cu) 活性電極",
+        cathodeMat: "銀片 (Ag) 電極",
+        anodeCorrect: "Cu²⁺(aq)（銅陽極溶解・溶液變藍）",
+        cathodeCorrect: "Ag(s)（陰極析出銀）",
+        anodeOptions: ["Cu²⁺(aq)（銅陽極溶解・溶液變藍）", "Ag⁺(aq)", "O₂(g)", "NO₂(g)"],
+        cathodeOptions: ["Ag(s)（陰極析出銀）", "Cu(s)", "H₂(g)", "O₂(g)"],
+        anodeEq: "Cu(s) → Cu²⁺(aq) + 2e⁻",
+        cathodeEq: "Ag⁺(aq) + e⁻ → Ag(s)",
+        explanation: "陽極為活性電極 Cu，優先氧化為藍色 Cu²⁺(aq)；陰極溶液中氧化力最強的 Ag⁺ 優先還原析出 Ag(s)。",
+        visual: { liquidColor: "rgba(56, 189, 248, 0.36)", anodeGas: null, cathodeGas: null, cathodePlate: "#f8fafc", anodeDissolve: true }
+      },
+
+      // ---------------- LV4：濃度效應、氯鹼工業與混合離子（8 題） ----------------
+      {
+        id: "lv4_1",
+        level: 4,
+        electrolyte: "濃 NaCl(aq) 飽和食鹽水（氯鹼工業）",
+        condition: "25°C 高濃度 5.0 M NaCl(aq)",
+        anodeMat: "石墨／鈦塗層 (DSA) 惰性電極",
+        cathodeMat: "鐵網 (Fe) 陰極",
+        anodeCorrect: "Cl₂(g)（過電位與濃度效應）",
+        cathodeCorrect: "H₂(g)（並生成 NaOH）",
+        anodeOptions: ["Cl₂(g)（過電位與濃度效應）", "O₂(g)", "Na(s)", "HCl(g)"],
+        cathodeOptions: ["H₂(g)（並生成 NaOH）", "Na(s)", "Cl₂(g)", "O₂(g)"],
+        anodeEq: "2Cl⁻(aq) → Cl₂(g) + 2e⁻",
+        cathodeEq: "2H₂O(l) + 2e⁻ → H₂(g) + 2OH⁻(aq)",
+        explanation: "高濃度食鹽水中，因氧氣在電極上有較高的過電位（Overpotential）且 [Cl⁻] 極高，陽極優先氧化 Cl⁻ 生成 Cl₂(g)；陰極水還原生 H₂ 與 OH⁻。",
+        visual: { liquidColor: "rgba(34, 211, 238, 0.25)", anodeGas: "#a3e635", cathodeGas: "#f472b6", cathodePlate: null, anodeDissolve: false }
+      },
+      {
+        id: "lv4_2",
+        level: 4,
+        electrolyte: "極稀 NaCl(aq) 稀薄食鹽水",
+        condition: "25°C 極低濃度 0.001 M NaCl(aq)",
+        anodeMat: "白金 (Pt) 惰性電極",
+        cathodeMat: "白金 (Pt) 惰性電極",
+        anodeCorrect: "O₂(g)（稀溶液中水優先氧化）",
+        cathodeCorrect: "H₂(g)",
+        anodeOptions: ["O₂(g)（稀溶液中水優先氧化）", "Cl₂(g)", "Na(s)", "HClO"],
+        cathodeOptions: ["H₂(g)", "Na(s)", "Cl₂(g)", "O₂(g)"],
+        anodeEq: "2H₂O(l) → O₂(g) + 4H⁺(aq) + 4e⁻",
+        cathodeEq: "2H₂O(l) + 2e⁻ → H₂(g) + 2OH⁻(aq)",
+        explanation: "當 NaCl 濃度極稀時，Cl⁻ 濃度不足以克服放電速率限制，陽極改由水分子氧化產生 O₂(g)，整體等同於電解水！",
+        visual: { liquidColor: "rgba(56, 189, 248, 0.2)", anodeGas: "#38bdf8", cathodeGas: "#f472b6", cathodePlate: null, anodeDissolve: false }
+      },
+      {
+        id: "lv4_3",
+        level: 4,
+        electrolyte: "濃 HCl(aq) 濃鹽酸",
+        condition: "25°C 6.0 M 濃鹽酸",
+        anodeMat: "石墨 (C) 惰性電極",
+        cathodeMat: "石墨 (C) 惰性電極",
+        anodeCorrect: "Cl₂(g)",
+        cathodeCorrect: "H₂(g)",
+        anodeOptions: ["Cl₂(g)", "O₂(g)", "H₂(g)", "ClO⁻"],
+        cathodeOptions: ["H₂(g)", "Cl₂(g)", "O₂(g)", "H₂O(l)"],
+        anodeEq: "2Cl⁻(aq) → Cl₂(g) + 2e⁻",
+        cathodeEq: "2H⁺(aq) + 2e⁻ → H₂(g)",
+        explanation: "濃鹽酸電解時，陽極 Cl⁻ 氧化生成 Cl₂(g)，陰極 H⁺ 還原生成 H₂(g)，兩極體積比為 1：1。",
+        visual: { liquidColor: "rgba(163, 230, 53, 0.22)", anodeGas: "#a3e635", cathodeGas: "#f472b6", cathodePlate: null, anodeDissolve: false }
+      },
+      {
+        id: "lv4_4",
+        level: 4,
+        electrolyte: "混合溶液：AgNO₃ + Cu(NO₃)₂(aq)",
+        condition: "25°C 剛開始通電初期（各 0.5 M）",
+        anodeMat: "白金 (Pt) 惰性電極",
+        cathodeMat: "白金 (Pt) 惰性電極",
+        anodeCorrect: "O₂(g)",
+        cathodeCorrect: "Ag(s)（Ag⁺ 還原電位高於 Cu²⁺）",
+        anodeOptions: ["O₂(g)", "NO₂(g)", "Ag⁺(aq)", "Cu²⁺(aq)"],
+        cathodeOptions: ["Ag(s)（Ag⁺ 還原電位高於 Cu²⁺）", "Cu(s)", "H₂(g)", "O₂(g)"],
+        anodeEq: "2H₂O(l) → O₂(g) + 4H⁺(aq) + 4e⁻",
+        cathodeEq: "Ag⁺(aq) + e⁻ → Ag(s)",
+        explanation: "混合陽離子競爭還原時，標準還原電位越高越先析出：Ag⁺ (+0.80 V) > Cu²⁺ (+0.34 V) > H⁺ (0.00 V)，故通電初期陰極先析出 Ag(s)。",
+        visual: { liquidColor: "rgba(14, 165, 233, 0.38)", anodeGas: "#38bdf8", cathodeGas: null, cathodePlate: "#f8fafc", anodeDissolve: false }
+      },
+      {
+        id: "lv4_5",
+        level: 4,
+        electrolyte: "混合溶液：KI + NaBr + NaCl(aq)",
+        condition: "25°C 剛開始通電初期（各 0.5 M）",
+        anodeMat: "石墨 (C) 惰性電極",
+        cathodeMat: "石墨 (C) 惰性電極",
+        anodeCorrect: "I₂(s)（還原力 I⁻ > Br⁻ > Cl⁻）",
+        cathodeCorrect: "H₂(g)",
+        anodeOptions: ["I₂(s)（還原力 I⁻ > Br⁻ > Cl⁻）", "Br₂(l)", "Cl₂(g)", "O₂(g)"],
+        cathodeOptions: ["H₂(g)", "K(s)", "Na(s)", "I₂(s)"],
+        anodeEq: "2I⁻(aq) → I₂(s) + 2e⁻",
+        cathodeEq: "2H₂O(l) + 2e⁻ → H₂(g) + 2OH⁻(aq)",
+        explanation: "鹵素陰離子在陽極失去電子的難易順序為 I⁻ > Br⁻ > Cl⁻，故通電初期陽極最先氧化 I⁻ 產生 I₂。",
+        visual: { liquidColor: "rgba(217, 119, 6, 0.34)", anodeGas: null, cathodeGas: "#f472b6", cathodePlate: null, anodeDissolve: false }
+      },
+      {
+        id: "lv4_6",
+        level: 4,
+        electrolyte: "CuCl₂(aq) 氯化銅水溶液",
+        condition: "25°C 1.0 M 藍綠色溶液",
+        anodeMat: "石墨 (C) 惰性電極",
+        cathodeMat: "石墨 (C) 惰性電極",
+        anodeCorrect: "Cl₂(g)",
+        cathodeCorrect: "Cu(s)",
+        anodeOptions: ["Cl₂(g)", "O₂(g)", "Cu²⁺(aq)", "H₂(g)"],
+        cathodeOptions: ["Cu(s)", "H₂(g)", "Cl₂(g)", "O₂(g)"],
+        anodeEq: "2Cl⁻(aq) → Cl₂(g) + 2e⁻",
+        cathodeEq: "Cu²⁺(aq) + 2e⁻ → Cu(s)",
+        explanation: "1.0 M CuCl₂ 溶液中，陽極 Cl⁻ 氧化生成 Cl₂(g)，陰極 Cu²⁺ 還原析出 Cu(s)，水分子未參與反應，溶液顏色逐漸變淡。",
+        visual: { liquidColor: "rgba(20, 184, 166, 0.42)", anodeGas: "#a3e635", cathodeGas: null, cathodePlate: "#ea580c", anodeDissolve: false }
+      },
+      {
+        id: "lv4_7",
+        level: 4,
+        electrolyte: "FeCl₃(aq) 氯化鐵水溶液",
+        condition: "25°C 1.0 M 黃褐色溶液（通電初期）",
+        anodeMat: "石墨 (C) 惰性電極",
+        cathodeMat: "石墨 (C) 惰性電極",
+        anodeCorrect: "Cl₂(g)",
+        cathodeCorrect: "Fe²⁺(aq)（Fe³⁺ 還原為 Fe²⁺）",
+        anodeOptions: ["Cl₂(g)", "O₂(g)", "Fe³⁺(aq)", "H₂(g)"],
+        cathodeOptions: ["Fe²⁺(aq)（Fe³⁺ 還原為 Fe²⁺）", "Fe(s)", "H₂(g)", "O₂(g)"],
+        anodeEq: "2Cl⁻(aq) → Cl₂(g) + 2e⁻",
+        cathodeEq: "Fe³⁺(aq) + e⁻ → Fe²⁺(aq)",
+        explanation: "高三常考重點！Fe³⁺ + e⁻ → Fe²⁺ 的標準還原電位 (+0.77 V) 高於 H₂O，故通電初期陰極先將黃褐色 Fe³⁺ 還原為淡綠色 Fe²⁺，而非直接析出金屬鐵！",
+        visual: { liquidColor: "rgba(234, 179, 8, 0.36)", anodeGas: "#a3e635", cathodeGas: null, cathodePlate: null, anodeDissolve: false }
+      },
+      {
+        id: "lv4_8",
+        level: 4,
+        electrolyte: "濃 H₂SO₄（>50%）冷濃硫酸",
+        condition: "低溫高電流密度製備過二硫酸",
+        anodeMat: "白金 (Pt) 惰性電極",
+        cathodeMat: "白金 (Pt) 惰性電極",
+        anodeCorrect: "S₂O₈²⁻(aq)（過二硫酸根）",
+        cathodeCorrect: "H₂(g)",
+        anodeOptions: ["S₂O₈²⁻(aq)（過二硫酸根）", "SO₂(g)", "S(s)", "H₂S(g)"],
+        cathodeOptions: ["H₂(g)", "SO₂(g)", "O₂(g)", "S(s)"],
+        anodeEq: "2SO₄²⁻(aq) → S₂O₈²⁻(aq) + 2e⁻",
+        cathodeEq: "2H⁺(aq) + 2e⁻ → H₂(g)",
+        explanation: "一般稀硫酸電解陽極產生 O₂；但在冷濃硫酸與高電流密度工業條件下，硫酸根會二聚氧化生成過二硫酸根 S₂O₈²⁻（雙氧水工業中間體）。",
+        visual: { liquidColor: "rgba(129, 140, 248, 0.28)", anodeGas: null, cathodeGas: "#f472b6", cathodePlate: null, anodeDissolve: false }
+      }
+    ];
+
+    /* =========================================================================
+     * 4. 工具函式、房間與使用者檔案管理
+     * ========================================================================= */
+    function escapeHTML(str) {
+      if (str === null || str === undefined) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function normalizeRoomCode(code) {
+      const cleaned = String(code || "")
+        .trim()
+        .toUpperCase()
+        .replace(/[^A-Z0-9_-]/g, "");
+      return cleaned || DEFAULT_ROOM_CODE;
+    }
+
+    function buildRecordDocId(roomCode, username) {
+      const r = normalizeRoomCode(roomCode);
+      const u = String(username || "訪客調度員")
+        .trim()
+        .replace(/[\/\\.#$\[\]]/g, "_");
+      return `${r}__${u}`;
+    }
+
+    function getRoomName(code) {
+      const norm = normalizeRoomCode(code);
+      if (norm === DEFAULT_ROOM_CODE) return DEFAULT_ROOM_NAME;
+      const room = allCloudRooms.get(norm);
+      return room && room.name ? room.name : `實驗室 ${norm}`;
+    }
+
+    function getActiveUsername() {
+      try {
+        const saved = localStorage.getItem(STORAGE_ACTIVE_NAME_KEY);
+        if (saved && saved.trim()) return saved.trim();
+      } catch (e) {
+        // 忽略沙盒 localStorage 限制
+      }
+      return "訪客調度員";
+    }
+
+    function setActiveUsername(name) {
+      const cleanName = String(name || "").trim().slice(0, 16) || "訪客調度員";
+      try {
+        localStorage.setItem(STORAGE_ACTIVE_NAME_KEY, cleanName);
+      } catch (e) {
+        // 忽略
+      }
+      return cleanName;
+    }
+
+    function loadLocalBackupData() {
+      try {
+        const rawRooms = localStorage.getItem(STORAGE_ROOMS_KEY);
+        if (rawRooms) {
+          const parsedRooms = JSON.parse(rawRooms);
+          if (Array.isArray(parsedRooms)) {
+            parsedRooms.forEach(r => {
+              if (r && r.code) {
+                const c = normalizeRoomCode(r.code);
+                allCloudRooms.set(c, {
+                  code: c,
+                  name: r.name || getRoomName(c),
+                  createdAt: r.createdAt || Date.now()
+                });
+              }
+            });
+          }
+        }
+      } catch (e) {
+        // 忽略
+      }
+
+      try {
+        const rawProfiles = localStorage.getItem(STORAGE_PROFILES_KEY);
+        if (rawProfiles) {
+          const parsed = JSON.parse(rawProfiles);
+          if (Array.isArray(parsed)) {
+            parsed.forEach(item => {
+              if (item && item.name) {
+                const rCode = normalizeRoomCode(item.roomCode || DEFAULT_ROOM_CODE);
+                const docId = item.docId || buildRecordDocId(rCode, item.name);
+                allCloudRecords.set(docId, {
+                  ...item,
+                  docId,
+                  roomCode: rCode
+                });
+              }
+            });
+          }
+        }
+      } catch (e) {
+        // 忽略
+      }
+
+      try {
+        const savedRoom = localStorage.getItem(STORAGE_ACTIVE_ROOM_KEY);
+        if (savedRoom) {
+          currentRoomCode = normalizeRoomCode(savedRoom);
+        }
+      } catch (e) {
+        // 忽略
+      }
+    }
+
+    function saveLocalProfilesBackup() {
+      try {
+        localStorage.setItem(STORAGE_PROFILES_KEY, JSON.stringify(Array.from(allCloudRecords.values())));
+      } catch (e) {
+        // 忽略
+      }
+    }
+
+    function saveLocalRoomsBackup() {
+      try {
+        localStorage.setItem(STORAGE_ROOMS_KEY, JSON.stringify(Array.from(allCloudRooms.values())));
+      } catch (e) {
+        // 忽略
+      }
+    }
+
+    async function ensureUserRecord(roomCode, username) {
+      const rCode = normalizeRoomCode(roomCode);
+      const cleanName = String(username || "").trim().slice(0, 16) || "訪客調度員";
+      const docId = buildRecordDocId(rCode, cleanName);
+
+      if (!allCloudRecords.has(docId)) {
+        const newRec = {
+          docId,
+          roomCode: rCode,
+          name: cleanName,
+          uid: currentAuthUid || "local",
+          bestScore: 0,
+          totalScore: 0,
+          gamesPlayed: 0,
+          totalCorrect: 0,
+          totalAnswered: 0,
+          updatedAt: Date.now()
+        };
+        allCloudRecords.set(docId, newRec);
+        saveLocalProfilesBackup();
+
+        if (isCloudConnected && db && currentAuthUid) {
+          try {
+            await setDoc(doc(db, "artifacts", activeAppId, "public", "data", COLLECTION_LEADERBOARD, docId), newRec, { merge: true });
+          } catch (e) {
+            // 若規則尚未發佈仍保留本機
+          }
+        }
+      }
+      return allCloudRecords.get(docId);
+    }
+
+    async function persistRecordToCloudAndLocal(record) {
+      if (!record || !record.name) return;
+      const rCode = normalizeRoomCode(record.roomCode || currentRoomCode);
+      const docId = record.docId || buildRecordDocId(rCode, record.name);
+      const payload = {
+        ...record,
+        docId,
+        roomCode: rCode,
+        updatedAt: Date.now()
+      };
+      allCloudRecords.set(docId, payload);
+      saveLocalProfilesBackup();
+
+      if (isCloudConnected && db && currentAuthUid) {
+        try {
+          await setDoc(doc(db, "artifacts", activeAppId, "public", "data", COLLECTION_LEADERBOARD, docId), payload, { merge: true });
+        } catch (e) {
+          // 忽略寫入失敗
+        }
+      }
+    }
+
+    async function persistRoomToCloudAndLocal(roomObj) {
+      if (!roomObj || !roomObj.code) return;
+      const code = normalizeRoomCode(roomObj.code);
+      const payload = {
+        code,
+        name: String(roomObj.name || `實驗室 ${code}`).trim(),
+        createdAt: roomObj.createdAt || Date.now()
+      };
+      allCloudRooms.set(code, payload);
+      saveLocalRoomsBackup();
+
+      if (isCloudConnected && db && currentAuthUid && code !== DEFAULT_ROOM_CODE) {
+        try {
+          await setDoc(doc(db, "artifacts", activeAppId, "public", "data", COLLECTION_ROOMS, code), payload, { merge: true });
+        } catch (e) {
+          // 忽略寫入失敗
+        }
+      }
+    }
+
+    /* =========================================================================
+     * 5. 房間連線切換與首頁 UI 更新（顯示房間資訊時不顯示連線碼）
+     * ========================================================================= */
+    function renderRoomUI() {
+      const roomName = getRoomName(currentRoomCode);
+      const badge = document.getElementById("current-room-badge");
+      if (badge) {
+        badge.textContent = `目前房間：${roomName}`;
+      }
+
+      const homeRoomTag = document.getElementById("home-room-tag");
+      if (homeRoomTag) {
+        homeRoomTag.textContent = roomName;
+      }
+
+      const leaveBtn = document.getElementById("btn-leave-room");
+      if (leaveBtn) {
+        if (currentRoomCode !== DEFAULT_ROOM_CODE) {
+          leaveBtn.classList.remove("hidden");
+        } else {
+          leaveBtn.classList.add("hidden");
+        }
+      }
+    }
+
+    window.joinRoomByCode = async function () {
+      SoundFX.click();
+      const inputEl = document.getElementById("room-code-input");
+      const toastEl = document.getElementById("room-join-toast");
+      const rawCode = inputEl ? inputEl.value : "";
+      const code = normalizeRoomCode(rawCode);
+
+      if (!rawCode.trim()) {
+        if (toastEl) {
+          toastEl.textContent = "⚠️ 請先輸入房間連線碼！";
+          toastEl.classList.remove("hidden");
+        }
+        return;
+      }
+
+      if (!allCloudRooms.has(code)) {
+        allCloudRooms.set(code, {
+          code,
+          name: `實驗室 ${code}`,
+          createdAt: Date.now()
+        });
+        saveLocalRoomsBackup();
+      }
+
+      currentRoomCode = code;
+      try {
+        localStorage.setItem(STORAGE_ACTIVE_ROOM_KEY, currentRoomCode);
+      } catch (e) {
+        // 忽略
+      }
+
+      if (inputEl) inputEl.value = "";
+      const activeName = getActiveUsername();
+      await ensureUserRecord(currentRoomCode, activeName);
+
+      renderRoomUI();
+      renderUserBarAndStats();
+      renderLeaderboard("home-leaderboard-list");
+      renderLeaderboard("result-leaderboard-list");
+
+      if (toastEl) {
+        toastEl.textContent = `✓ 已進入「${getRoomName(currentRoomCode)}」`;
+        toastEl.classList.remove("hidden");
+        setTimeout(() => toastEl.classList.add("hidden"), 3200);
+      }
+    };
+
+    window.leaveCustomRoom = async function () {
+      SoundFX.click();
+      currentRoomCode = DEFAULT_ROOM_CODE;
+      try {
+        localStorage.setItem(STORAGE_ACTIVE_ROOM_KEY, currentRoomCode);
+      } catch (e) {
+        // 忽略
+      }
+
+      const activeName = getActiveUsername();
+      await ensureUserRecord(currentRoomCode, activeName);
+
+      renderRoomUI();
+      renderUserBarAndStats();
+      renderLeaderboard("home-leaderboard-list");
+      renderLeaderboard("result-leaderboard-list");
+    };
+
+    window.focusUsernameInput = function () {
+      SoundFX.click();
+      if (document.getElementById("screen-game") && !document.getElementById("screen-game").classList.contains("hidden")) {
+        openQuitModal();
+        return;
+      }
+      showScreen("screen-start");
+      const inp = document.getElementById("username-input");
+      if (inp) {
+        inp.focus();
+        inp.select();
+      }
+    };
+
+    window.applyCustomUsername = async function (fromBanner = false) {
+      SoundFX.click();
+      const inp = document.getElementById("username-input");
+      const raw = inp ? inp.value.trim() : "";
+      if (!raw) {
+        if (inp) inp.focus();
+        return;
+      }
+
+      const cleanName = setActiveUsername(raw);
+      if (inp) inp.value = "";
+      await ensureUserRecord(currentRoomCode, cleanName);
+
+      renderUserBarAndStats();
+      renderLeaderboard("home-leaderboard-list");
+      renderLeaderboard("result-leaderboard-list");
+
+      const toast = document.getElementById("user-switch-toast");
+      if (toast && !fromBanner) {
+        toast.textContent = `✓ 已切換調度員身分為「${cleanName}」`;
+        toast.classList.remove("hidden");
+        setTimeout(() => toast.classList.add("hidden"), 2800);
+      }
+    };
+
+    window.quickSelectUser = async function (name) {
+      SoundFX.click();
+      const cleanName = setActiveUsername(name);
+      await ensureUserRecord(currentRoomCode, cleanName);
+      renderUserBarAndStats();
+      renderLeaderboard("home-leaderboard-list");
+      renderLeaderboard("result-leaderboard-list");
+    };
+
+    function renderUserBarAndStats() {
+      const activeName = getActiveUsername();
+      const docId = buildRecordDocId(currentRoomCode, activeName);
+      const rec = allCloudRecords.get(docId) || {
+        name: activeName,
+        totalScore: 0,
+        bestScore: 0,
+        gamesPlayed: 0,
+        totalCorrect: 0,
+        totalAnswered: 0
+      };
+
+      const headerText = document.getElementById("header-username-text");
+      if (headerText) headerText.textContent = activeName;
+
+      const cardName = document.getElementById("profile-card-name");
+      if (cardName) cardName.textContent = activeName;
+
+      const cardId = document.getElementById("profile-user-id");
+      if (cardId) cardId.textContent = currentAuthUid ? currentAuthUid.slice(0, 12) : "本機離線模式";
+
+      const cardGames = document.getElementById("profile-card-games");
+      if (cardGames) cardGames.textContent = `已玩 ${rec.gamesPlayed || 0} 局`;
+
+      const totalScoreEl = document.getElementById("profile-total-score");
+      if (totalScoreEl) totalScoreEl.textContent = (rec.totalScore || 0).toLocaleString();
+
+      const bestScoreEl = document.getElementById("profile-best-score");
+      if (bestScoreEl) bestScoreEl.textContent = (rec.bestScore || 0).toLocaleString();
+
+      const avgAccEl = document.getElementById("profile-avg-acc");
+      if (avgAccEl) {
+        const acc = rec.totalAnswered > 0 ? Math.round((rec.totalCorrect / rec.totalAnswered) * 100) : 0;
+        avgAccEl.textContent = `${acc}%`;
+      }
+
+      // 渲染目前房間內可快速切換的使用者標籤
+      const roomUsers = Array.from(allCloudRecords.values()).filter(
+        r => normalizeRoomCode(r.roomCode) === currentRoomCode
+      );
+      const chipsWrapper = document.getElementById("user-chips-wrapper");
+      const chipsList = document.getElementById("user-chips-list");
+      if (chipsWrapper && chipsList) {
+        if (roomUsers.length > 0) {
+          chipsWrapper.classList.remove("hidden");
+          chipsList.innerHTML = roomUsers
+            .map(u => {
+              const isMe = u.name === activeName;
+              const safeName = escapeHTML(u.name);
+              const jsName = u.name.replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+              return `<button type="button" onclick="quickSelectUser('${jsName}')" class="px-2.5 py-1 rounded-lg text-xs font-bold border transition ${
+                isMe
+                  ? "bg-cyan-500/25 border-cyan-400 text-cyan-200"
+                  : "bg-slate-900 border-slate-700 text-slate-300 hover:border-cyan-400/50"
+              }">${isMe ? "✓ " : ""}${safeName}</button>`;
+            })
+            .join("");
+        } else {
+          chipsWrapper.classList.add("hidden");
+        }
+      }
+    }
+
+    /* =========================================================================
+     * 6. 英雄榜渲染與雙榜切換（單局最高榜 / 累計積分榜）
+     * ========================================================================= */
+    window.setLeaderboardSort = function (sortMode) {
+      SoundFX.click();
+      currentLeaderboardSort = sortMode === "total" ? "total" : "best";
+      document.querySelectorAll(".lb-sort-btn").forEach(btn => {
+        const isSelected = btn.getAttribute("data-lb-tab") === currentLeaderboardSort;
+        if (isSelected) {
+          btn.className = "lb-sort-btn py-1.5 rounded-lg bg-pink-500/25 text-pink-200 border border-pink-400/50 transition";
+        } else {
+          btn.className = "lb-sort-btn py-1.5 rounded-lg text-slate-400 hover:text-slate-200 transition";
+        }
+      });
+      renderLeaderboard("home-leaderboard-list");
+      renderLeaderboard("result-leaderboard-list");
+    };
+
+    function renderLeaderboard(containerId) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+
+      const activeName = getActiveUsername();
+      const list = Array.from(allCloudRecords.values()).filter(
+        r => normalizeRoomCode(r.roomCode) === currentRoomCode
+      );
+
+      list.sort((a, b) => {
+        if (currentLeaderboardSort === "total") {
+          return (b.totalScore || 0) - (a.totalScore || 0) || (b.bestScore || 0) - (a.bestScore || 0);
+        }
+        return (b.bestScore || 0) - (a.bestScore || 0) || (b.totalScore || 0) - (a.totalScore || 0);
+      });
+
+      const onlineBadge = document.getElementById("online-player-count");
+      if (onlineBadge) {
+        onlineBadge.textContent = `${isCloudConnected ? "即時連線" : "本機模式"} (${list.length} 人)`;
+      }
+      const resCountBadge = document.getElementById("result-player-count");
+      if (resCountBadge) {
+        resCountBadge.textContent = `${list.length} 人`;
+      }
+
+      if (list.length === 0) {
+        container.innerHTML = `<div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800 text-center text-xs text-slate-400">目前房間尚無紀錄，快來成為第一位上榜的調度員！</div>`;
+        return;
+      }
+
+      container.innerHTML = list
+        .map((item, idx) => {
+          const rank = idx + 1;
+          const isMe = item.name === activeName;
+          const medal = rank === 1 ? "🥇" : rank === 2 ? "🥈" : rank === 3 ? "🥉" : `#${rank}`;
+          const mainScore = currentLeaderboardSort === "total" ? item.totalScore || 0 : item.bestScore || 0;
+          const subLabel =
+            currentLeaderboardSort === "total"
+              ? `最高 ${(item.bestScore || 0).toLocaleString()} 分`
+              : `累計 ${(item.totalScore || 0).toLocaleString()} 分`;
+          const acc = item.totalAnswered > 0 ? Math.round((item.totalCorrect / item.totalAnswered) * 100) : 0;
+
+          return `
+            <div class="p-2.5 sm:p-3 rounded-xl border flex items-center justify-between gap-2 ${
+              isMe ? "bg-cyan-950/50 border-cyan-400/60" : "bg-slate-950/75 border-slate-800"
+            }">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="font-tech font-black text-sm w-7 text-center shrink-0 ${
+                  rank <= 3 ? "text-yellow-300" : "text-slate-400"
+                }">${medal}</span>
+                <div class="min-w-0">
+                  <div class="text-xs sm:text-sm font-black text-white truncate flex items-center gap-1.5">
+                    <span>${escapeHTML(item.name)}</span>
+                    ${isMe ? '<span class="px-1.5 py-0.2 rounded bg-cyan-400/20 text-cyan-300 text-[10px]">我</span>' : ""}
+                  </div>
+                  <div class="text-[11px] text-slate-400 truncate">
+                    ${item.gamesPlayed || 0} 局・正確率 ${acc}%・${subLabel}
+                  </div>
+                </div>
+              </div>
+              <div class="font-tech font-black text-sm sm:text-base text-yellow-300 shrink-0">
+                ${mainScore.toLocaleString()}
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    window.handleResetMyScore = async function (source) {
+      SoundFX.click();
+      const btnId = source === "res" ? "btn-clear-lb-res" : "btn-clear-lb-home";
+      const btn = document.getElementById(btnId);
+      if (!btn) return;
+
+      if (btn.dataset.confirming !== "true") {
+        btn.dataset.confirming = "true";
+        btn.textContent = "確定歸零？再點一次";
+        btn.classList.add("border-red-400", "text-red-300");
+        setTimeout(() => {
+          btn.dataset.confirming = "false";
+          btn.textContent = "重置我的紀錄";
+          btn.classList.remove("border-red-400", "text-red-300");
+        }, 3000);
+        return;
+      }
+
+      btn.dataset.confirming = "false";
+      btn.textContent = "重置我的紀錄";
+      btn.classList.remove("border-red-400", "text-red-300");
+
+      const activeName = getActiveUsername();
+      const docId = buildRecordDocId(currentRoomCode, activeName);
+      const resetRec = {
+        docId,
+        roomCode: currentRoomCode,
+        name: activeName,
+        uid: currentAuthUid || "local",
+        bestScore: 0,
+        totalScore: 0,
+        gamesPlayed: 0,
+        totalCorrect: 0,
+        totalAnswered: 0,
+        updatedAt: Date.now()
+      };
+      await persistRecordToCloudAndLocal(resetRec);
+      renderUserBarAndStats();
+      renderLeaderboard("home-leaderboard-list");
+      renderLeaderboard("result-leaderboard-list");
+    };
+
+    /* =========================================================================
+     * 7. 遊戲核心狀態機、出題、計時器、作答與結算邏輯
+     * ========================================================================= */
+    const QUESTION_TIME_LIMIT = 25;
+
+    const gameState = {
+      mode: "standard",
+      targetLevel: null,
+      questions: [],
+      currentIndex: 0,
+      lives: 3,
+      score: 0,
+      combo: 0,
+      maxCombo: 0,
+      correctCount: 0,
+      answeredCount: 0,
+      selectedAnode: null,
+      selectedCathode: null,
+      questionLocked: false,
+      timeLeft: QUESTION_TIME_LIMIT,
+      timerInterval: null,
+      paused: false,
+      wrongHistory: [],
+      lastRunCreditedName: null,
+      lastRunReassigned: false
+    };
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function buildQuestionDeck(mode, level) {
+      if (mode === "level" && level) {
+        return shuffleArray(QUESTION_BANK.filter(q => q.level === level));
+      }
+      if (mode === "endurance") {
+        return shuffleArray(QUESTION_BANK);
+      }
+      // 標準模式：LV1~LV4 各隨機抽 4 題，共 16 題
+      const deck = [];
+      for (let lv = 1; lv <= 4; lv++) {
+        const pool = shuffleArray(QUESTION_BANK.filter(q => q.level === lv));
+        deck.push(...pool.slice(0, 4));
+      }
+      return deck;
+    }
+
+    window.showScreen = function (screenId) {
+      const screens = ["screen-start", "screen-game", "screen-result"];
+      screens.forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (id === screenId) {
+          el.classList.remove("hidden");
+          if (id === "screen-game") {
+            el.classList.add("flex", "lg:block");
+          }
+        } else {
+          el.classList.add("hidden");
+          if (id === "screen-game") {
+            el.classList.remove("flex", "lg:block");
+          }
+        }
+      });
+
+      const defaultActions = document.getElementById("header-default-actions");
+      const gameActions = document.getElementById("header-game-actions");
+      if (screenId === "screen-game") {
+        document.body.classList.add("gameplay-active");
+        if (defaultActions) defaultActions.classList.add("hidden");
+        if (gameActions) gameActions.classList.remove("hidden");
+        resizeElectroCanvas();
+      } else {
+        document.body.classList.remove("gameplay-active");
+        if (defaultActions) defaultActions.classList.remove("hidden");
+        if (gameActions) gameActions.classList.add("hidden");
+      }
+    };
+
+    window.startGame = function (mode = "standard", level = null) {
+      SoundFX.click();
+      stopQuestionTimer();
+
+      gameState.mode = mode;
+      gameState.targetLevel = level;
+      gameState.questions = buildQuestionDeck(mode, level);
+      gameState.currentIndex = 0;
+      gameState.lives = 3;
+      gameState.score = 0;
+      gameState.combo = 0;
+      gameState.maxCombo = 0;
+      gameState.correctCount = 0;
+      gameState.answeredCount = 0;
+      gameState.wrongHistory = [];
+      gameState.lastRunReassigned = false;
+
+      showScreen("screen-game");
+      loadCurrentQuestion();
+    };
+
+    function loadCurrentQuestion() {
+      const q = gameState.questions[gameState.currentIndex];
+      if (!q) {
+        finishGame();
+        return;
+      }
+
+      gameState.selectedAnode = null;
+      gameState.selectedCathode = null;
+      gameState.questionLocked = false;
+      gameState.paused = false;
+      gameState.timeLeft = QUESTION_TIME_LIMIT;
+
+      // 更新題目資訊
+      document.getElementById("q-electrolyte").textContent = q.electrolyte;
+      document.getElementById("q-condition").textContent = q.condition;
+      document.getElementById("q-anode-mat").textContent = q.anodeMat;
+      document.getElementById("q-cathode-mat").textContent = q.cathodeMat;
+
+      document.getElementById("selected-anode-display").textContent = "尚未指派";
+      document.getElementById("selected-cathode-display").textContent = "尚未指派";
+
+      const btnSubmit = document.getElementById("btn-submit");
+      const fbBanner = document.getElementById("feedback-banner");
+      if (btnSubmit) {
+        btnSubmit.classList.remove("hidden");
+        btnSubmit.disabled = true;
+        btnSubmit.textContent = "請分別選擇「陽極」與「陰極」產物";
+      }
+      if (fbBanner) {
+        fbBanner.classList.add("hidden");
+      }
+
+      // 渲染隨機洗牌的四選一選項
+      renderOptionButtons("anode-options", shuffleArray(q.anodeOptions), "anode");
+      renderOptionButtons("cathode-options", shuffleArray(q.cathodeOptions), "cathode");
+
+      updateGameHud();
+      startQuestionTimer();
+      resizeElectroCanvas();
+    }
+
+    function renderOptionButtons(containerId, options, pole) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+
+      container.innerHTML = options
+        .map((opt, idx) => {
+          const safeOpt = escapeHTML(opt);
+          const jsOpt = opt.replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+          return `
+            <button
+              type="button"
+              data-pole="${pole}"
+              data-value="${safeOpt}"
+              onclick="selectElectrodeOption('${pole}', '${jsOpt}')"
+              class="option-btn w-full h-full lg:h-auto px-2 py-1 lg:px-3.5 lg:py-2.5 rounded-lg lg:rounded-xl bg-slate-900/90 border border-slate-700 hover:border-cyan-400/70 text-left text-[11px] sm:text-xs lg:text-sm font-bold text-slate-100 transition flex items-center gap-1.5 min-w-0">
+              <span class="w-4 h-4 lg:w-5 lg:h-5 rounded bg-slate-800 text-[10px] lg:text-xs font-tech flex items-center justify-center text-slate-300 shrink-0">${String.fromCharCode(65 + idx)}</span>
+              <span class="truncate leading-tight">${safeOpt}</span>
+            </button>
+          `;
+        })
+        .join("");
+    }
+
+    window.selectElectrodeOption = function (pole, value) {
+      if (gameState.questionLocked) return;
+      SoundFX.click();
+
+      if (pole === "anode") {
+        gameState.selectedAnode = value;
+        document.getElementById("selected-anode-display").textContent = value;
+      } else {
+        gameState.selectedCathode = value;
+        document.getElementById("selected-cathode-display").textContent = value;
+      }
+
+      // 更新選項按鈕外觀
+      const containerId = pole === "anode" ? "anode-options" : "cathode-options";
+      const activeBorder = pole === "anode" ? "border-pink-400 bg-pink-500/25 text-white" : "border-cyan-400 bg-cyan-500/25 text-white";
+      document.querySelectorAll(`#${containerId} .option-btn`).forEach(btn => {
+        if (btn.getAttribute("data-value") === value) {
+          btn.className = `option-btn w-full h-full lg:h-auto px-2 py-1 lg:px-3.5 lg:py-2.5 rounded-lg lg:rounded-xl border-2 ${activeBorder} text-left text-[11px] sm:text-xs lg:text-sm font-black transition flex items-center gap-1.5 min-w-0 shadow-md`;
+        } else {
+          btn.className = "option-btn w-full h-full lg:h-auto px-2 py-1 lg:px-3.5 lg:py-2.5 rounded-lg lg:rounded-xl bg-slate-900/90 border border-slate-700 hover:border-cyan-400/70 text-left text-[11px] sm:text-xs lg:text-sm font-bold text-slate-100 transition flex items-center gap-1.5 min-w-0";
+        }
+      });
+
+      // 更新合併送出按鍵狀態
+      const btnSubmit = document.getElementById("btn-submit");
+      if (btnSubmit) {
+        if (gameState.selectedAnode && gameState.selectedCathode) {
+          btnSubmit.disabled = false;
+          btnSubmit.textContent = `⚡ 送出答案並通電（陽極：${gameState.selectedAnode} ｜ 陰極：${gameState.selectedCathode}）`;
+        } else if (gameState.selectedAnode) {
+          btnSubmit.disabled = true;
+          btnSubmit.textContent = "已選陽極，請再選擇「陰極」產物";
+        } else {
+          btnSubmit.disabled = true;
+          btnSubmit.textContent = "已選陰極，請再選擇「陽極」產物";
+        }
+      }
+    };
+
+    function updateGameHud() {
+      const total = gameState.questions.length;
+      const cur = Math.min(gameState.currentIndex + 1, total);
+      document.getElementById("hud-progress").textContent = `${cur}/${total}`;
+      document.getElementById("hud-lives").textContent = "❤️".repeat(Math.max(0, gameState.lives)) + "🖤".repeat(Math.max(0, 3 - gameState.lives));
+      document.getElementById("hud-combo").textContent = `${gameState.combo}x`;
+      document.getElementById("hud-score").textContent = gameState.score.toLocaleString();
+      updateTimerDisplay();
+    }
+
+    function updateTimerDisplay() {
+      const sec = Math.max(0, Math.ceil(gameState.timeLeft));
+      const pct = Math.max(0, Math.min(100, (gameState.timeLeft / QUESTION_TIME_LIMIT) * 100));
+      const bar = document.getElementById("hud-timer-bar");
+      const txt = document.getElementById("hud-timer-text");
+      const cheatBadge = document.getElementById("cheat-timer-badge");
+
+      if (bar) {
+        bar.style.width = `${pct}%`;
+        if (gameState.timeLeft <= 6) {
+          bar.className = "h-full bg-gradient-to-r from-red-500 to-rose-500 transition-all duration-100";
+        } else {
+          bar.className = "h-full bg-gradient-to-r from-cyan-400 via-blue-500 to-pink-500 transition-all duration-100";
+        }
+      }
+      if (txt) {
+        txt.textContent = `${sec}s`;
+        txt.className = `font-tech text-[10px] lg:text-xs font-bold w-7 lg:w-9 text-right ${
+          gameState.timeLeft <= 6 ? "text-red-400" : "text-cyan-300"
+        }`;
+      }
+      if (cheatBadge && !cheatBadge.classList.contains("hidden")) {
+        cheatBadge.textContent = `⏱ 倒數中：${sec}s`;
+      }
+    }
+
+    function startQuestionTimer() {
+      stopQuestionTimer();
+      gameState.timerInterval = setInterval(() => {
+        if (gameState.paused || gameState.questionLocked) return;
+        gameState.timeLeft -= 0.1;
+        if (gameState.timeLeft <= 0) {
+          gameState.timeLeft = 0;
+          updateTimerDisplay();
+          handleQuestionTimeout();
+        } else {
+          updateTimerDisplay();
+        }
+      }, 100);
+    }
+
+    function stopQuestionTimer() {
+      if (gameState.timerInterval) {
+        clearInterval(gameState.timerInterval);
+        gameState.timerInterval = null;
+      }
+    }
+
+    function handleQuestionTimeout() {
+      if (gameState.questionLocked) return;
+      // 若正在看口訣彈窗，自動關閉口訣彈窗並進入逾時結算
+      const cheatModal = document.getElementById("cheat-modal");
+      if (cheatModal && !cheatModal.classList.contains("hidden")) {
+        cheatModal.classList.add("hidden");
+      }
+      evaluateAnswer(true);
+    }
+
+    window.submitAnswer = function () {
+      if (gameState.questionLocked) return;
+      if (!gameState.selectedAnode || !gameState.selectedCathode) return;
+      evaluateAnswer(false);
+    };
+
+    function evaluateAnswer(isTimeout) {
+      gameState.questionLocked = true;
+      stopQuestionTimer();
+
+      const q = gameState.questions[gameState.currentIndex];
+      gameState.answeredCount++;
+
+      const isCorrect =
+        !isTimeout &&
+        gameState.selectedAnode === q.anodeCorrect &&
+        gameState.selectedCathode === q.cathodeCorrect;
+
+      if (isCorrect) {
+        SoundFX.correct();
+        gameState.combo++;
+        if (gameState.combo > gameState.maxCombo) {
+          gameState.maxCombo = gameState.combo;
+        }
+        gameState.correctCount++;
+
+        const timeBonus = Math.round(gameState.timeLeft * 12);
+        const comboBonus = Math.min(gameState.combo * 40, 320);
+        const gained = 200 + timeBonus + comboBonus;
+        gameState.score += gained;
+
+        updateGameHud();
+
+        const btnSubmit = document.getElementById("btn-submit");
+        const fbBanner = document.getElementById("feedback-banner");
+        const fbTitle = document.getElementById("feedback-title");
+        const fbDetail = document.getElementById("feedback-detail");
+
+        if (btnSubmit) btnSubmit.classList.add("hidden");
+        if (fbBanner) fbBanner.classList.remove("hidden");
+        if (fbTitle) fbTitle.textContent = `⚡ 通電反應成功！+${gained} 分（連擊 ${gameState.combo}x）`;
+        if (fbDetail) fbDetail.textContent = `陽極：${q.anodeEq} ｜ 陰極：${q.cathodeEq}`;
+      } else {
+        SoundFX.wrong();
+        gameState.combo = 0;
+        gameState.lives--;
+
+        gameState.wrongHistory.push({
+          electrolyte: q.electrolyte,
+          userAnode: isTimeout ? "（逾時未選）" : gameState.selectedAnode || "未選",
+          userCathode: isTimeout ? "（逾時未選）" : gameState.selectedCathode || "未選",
+          anodeCorrect: q.anodeCorrect,
+          cathodeCorrect: q.cathodeCorrect,
+          anodeEq: q.anodeEq,
+          cathodeEq: q.cathodeEq,
+          explanation: q.explanation
+        });
+
+        updateGameHud();
+
+        // 顯示答錯解析彈窗
+        document.getElementById("wrong-anode-ans").textContent = q.anodeCorrect;
+        document.getElementById("wrong-anode-eq").textContent = q.anodeEq;
+        document.getElementById("wrong-cathode-ans").textContent = q.cathodeCorrect;
+        document.getElementById("wrong-cathode-eq").textContent = q.cathodeEq;
+        document.getElementById("wrong-explanation").textContent = q.explanation;
+        document.getElementById("wrong-modal").classList.remove("hidden");
+      }
+    }
+
+    window.closeWrongModalAndContinue = function () {
+      SoundFX.click();
+      document.getElementById("wrong-modal").classList.add("hidden");
+      if (gameState.lives <= 0) {
+        finishGame();
+      } else {
+        nextQuestion();
+      }
+    };
+
+    window.nextQuestion = function () {
+      SoundFX.click();
+      gameState.currentIndex++;
+      if (gameState.currentIndex >= gameState.questions.length || gameState.lives <= 0) {
+        finishGame();
+      } else {
+        loadCurrentQuestion();
+      }
+    };
+
+    /* =========================================================================
+     * 8. 口訣速查彈窗（答題過程中查詢仍持續倒數計時）與中途退出控制
+     * ========================================================================= */
+    window.openCheatSheet = function () {
+      SoundFX.click();
+      const modal = document.getElementById("cheat-modal");
+      const badge = document.getElementById("cheat-timer-badge");
+      const isPlaying = !document.getElementById("screen-game").classList.contains("hidden");
+
+      if (badge) {
+        if (isPlaying && !gameState.questionLocked) {
+          badge.classList.remove("hidden");
+          badge.textContent = `⏱ 倒數中：${Math.max(0, Math.ceil(gameState.timeLeft))}s`;
+        } else {
+          badge.classList.add("hidden");
+        }
+      }
+      if (modal) modal.classList.remove("hidden");
+    };
+
+    window.closeCheatSheet = function () {
+      SoundFX.click();
+      const modal = document.getElementById("cheat-modal");
+      if (modal) modal.classList.add("hidden");
+    };
+
+    window.openQuitModal = function () {
+      SoundFX.click();
+      gameState.paused = true;
+      const modal = document.getElementById("quit-modal");
+      if (modal) modal.classList.remove("hidden");
+    };
+
+    window.resumeFromQuitModal = function () {
+      SoundFX.click();
+      const modal = document.getElementById("quit-modal");
+      if (modal) modal.classList.add("hidden");
+      gameState.paused = false;
+    };
+
+    window.quitToResult = function () {
+      SoundFX.click();
+      const modal = document.getElementById("quit-modal");
+      if (modal) modal.classList.add("hidden");
+      stopQuestionTimer();
+      finishGame();
+    };
+
+    window.quitToHome = function () {
+      SoundFX.click();
+      const modal = document.getElementById("quit-modal");
+      if (modal) modal.classList.add("hidden");
+      stopQuestionTimer();
+      showScreen("screen-start");
+      renderUserBarAndStats();
+      renderLeaderboard("home-leaderboard-list");
+    };
+
+    window.goHomeConfirm = function () {
+      const isPlaying = !document.getElementById("screen-game").classList.contains("hidden");
+      if (isPlaying) {
+        openQuitModal();
+      } else {
+        SoundFX.click();
+        showScreen("screen-start");
+      }
+    };
+
+    /* =========================================================================
+     * 9. 結算畫面與成績寫入雲端／本機英雄榜
+     * ========================================================================= */
+    async function finishGame() {
+      stopQuestionTimer();
+      SoundFX.finish();
+
+      const totalAnswered = Math.max(1, gameState.answeredCount);
+      const accuracy = gameState.answeredCount > 0 ? Math.round((gameState.correctCount / totalAnswered) * 100) : 0;
+
+      let grade = "D";
+      let title = "電解見習實習生";
+      if (accuracy >= 95 && gameState.score >= 3500) {
+        grade = "S";
+        title = "陽明電解王・電化學宗師";
+      } else if (accuracy >= 85) {
+        grade = "A";
+        title = "首席電極調度工程師";
+      } else if (accuracy >= 70) {
+        grade = "B";
+        title = "高階電化學實驗員";
+      } else if (accuracy >= 50) {
+        grade = "C";
+        title = "合格電解槽操作員";
+      }
+
+      const activeName = getActiveUsername();
+      gameState.lastRunCreditedName = activeName;
+      const docId = buildRecordDocId(currentRoomCode, activeName);
+      const prev = allCloudRecords.get(docId) || {
+        docId,
+        roomCode: currentRoomCode,
+        name: activeName,
+        uid: currentAuthUid || "local",
+        bestScore: 0,
+        totalScore: 0,
+        gamesPlayed: 0,
+        totalCorrect: 0,
+        totalAnswered: 0
+      };
+
+      const isNewPb = gameState.score > 0 && gameState.score > (prev.bestScore || 0);
+      const updated = {
+        ...prev,
+        docId,
+        roomCode: currentRoomCode,
+        name: activeName,
+        uid: currentAuthUid || prev.uid || "local",
+        bestScore: Math.max(prev.bestScore || 0, gameState.score),
+        totalScore: (prev.totalScore || 0) + gameState.score,
+        gamesPlayed: (prev.gamesPlayed || 0) + 1,
+        totalCorrect: (prev.totalCorrect || 0) + gameState.correctCount,
+        totalAnswered: (prev.totalAnswered || 0) + gameState.answeredCount,
+        updatedAt: Date.now()
+      };
+
+      await persistRecordToCloudAndLocal(updated);
+
+      // 更新結算畫面 DOM
+      document.getElementById("res-title").textContent = title;
+      document.getElementById("res-grade").textContent = grade;
+      document.getElementById("res-credited-user").textContent = activeName;
+
+      const pbBadge = document.getElementById("res-new-pb-badge");
+      if (pbBadge) {
+        if (isNewPb) pbBadge.classList.remove("hidden");
+        else pbBadge.classList.add("hidden");
+      }
+
+      document.getElementById("res-score").textContent = gameState.score.toLocaleString();
+      document.getElementById("res-accuracy").textContent = `${accuracy}%`;
+      document.getElementById("res-max-combo").textContent = `${gameState.maxCombo}x`;
+      document.getElementById("res-correct-count").textContent = `${gameState.correctCount} / ${gameState.answeredCount}`;
+
+      document.getElementById("res-user-total").textContent = updated.totalScore.toLocaleString();
+      document.getElementById("res-user-best").textContent = updated.bestScore.toLocaleString();
+      document.getElementById("res-user-games").textContent = `${updated.gamesPlayed} 局`;
+
+      const reassignMsg = document.getElementById("reassign-saved-msg");
+      if (reassignMsg) reassignMsg.classList.add("hidden");
+
+      // 渲染錯題複習清單
+      const reviewList = document.getElementById("review-list");
+      if (reviewList) {
+        if (gameState.wrongHistory.length === 0) {
+          reviewList.innerHTML = `<div class="p-4 rounded-xl bg-emerald-950/40 border border-emerald-400/40 text-xs text-emerald-200 font-bold text-center">🎉 太神啦！本局零失誤全數精準通電！</div>`;
+        } else {
+          reviewList.innerHTML = gameState.wrongHistory
+            .map(
+              (w, i) => `
+              <div class="p-3.5 rounded-xl bg-slate-950/80 border border-rose-400/35 space-y-1.5 text-xs">
+                <div class="font-black text-rose-300">${i + 1}. ${escapeHTML(w.electrolyte)}</div>
+                <div class="text-[11px] text-slate-400">
+                  你的作答：陽極 <span class="text-rose-300">${escapeHTML(w.userAnode)}</span> ｜ 陰極 <span class="text-rose-300">${escapeHTML(w.userCathode)}</span>
+                </div>
+                <div class="text-[11px] text-emerald-300 font-mono">
+                  正確反應：陽極 ${escapeHTML(w.anodeEq)} ｜ 陰極 ${escapeHTML(w.cathodeEq)}
+                </div>
+                <div class="text-[11px] text-slate-300 leading-relaxed">${escapeHTML(w.explanation)}</div>
+              </div>
+            `
+            )
+            .join("");
+        }
+      }
+
+      showScreen("screen-result");
+      renderUserBarAndStats();
+      renderLeaderboard("home-leaderboard-list");
+      renderLeaderboard("result-leaderboard-list");
+    }
+
+    window.reassignCurrentRunToUser = async function () {
+      SoundFX.click();
+      if (gameState.lastRunReassigned) return;
+      const inp = document.getElementById("result-username-input");
+      const newName = inp ? inp.value.trim().slice(0, 16) : "";
+      if (!newName) {
+        if (inp) inp.focus();
+        return;
+      }
+
+      setActiveUsername(newName);
+      const docId = buildRecordDocId(currentRoomCode, newName);
+      const prev = allCloudRecords.get(docId) || {
+        docId,
+        roomCode: currentRoomCode,
+        name: newName,
+        uid: currentAuthUid || "local",
+        bestScore: 0,
+        totalScore: 0,
+        gamesPlayed: 0,
+        totalCorrect: 0,
+        totalAnswered: 0
+      };
+
+      const updated = {
+        ...prev,
+        docId,
+        roomCode: currentRoomCode,
+        name: newName,
+        uid: currentAuthUid || prev.uid || "local",
+        bestScore: Math.max(prev.bestScore || 0, gameState.score),
+        totalScore: (prev.totalScore || 0) + gameState.score,
+        gamesPlayed: (prev.gamesPlayed || 0) + 1,
+        totalCorrect: (prev.totalCorrect || 0) + gameState.correctCount,
+        totalAnswered: (prev.totalAnswered || 0) + gameState.answeredCount,
+        updatedAt: Date.now()
+      };
+
+      await persistRecordToCloudAndLocal(updated);
+      gameState.lastRunReassigned = true;
+
+      document.getElementById("res-credited-user").textContent = newName;
+      document.getElementById("res-user-total").textContent = updated.totalScore.toLocaleString();
+      document.getElementById("res-user-best").textContent = updated.bestScore.toLocaleString();
+      document.getElementById("res-user-games").textContent = `${updated.gamesPlayed} 局`;
+
+      const msg = document.getElementById("reassign-saved-msg");
+      if (msg) msg.classList.remove("hidden");
+
+      renderUserBarAndStats();
+      renderLeaderboard("home-leaderboard-list");
+      renderLeaderboard("result-leaderboard-list");
+    };
+
+    /* =========================================================================
+     * 10. 管理者後台介面（每次進入皆須驗證密碼、密碼修改完成提示、房間與學生管理）
+     * ========================================================================= */
+    function getStoredAdminPassword() {
+      if (adminPasswordCache) return adminPasswordCache;
+      try {
+        const saved = localStorage.getItem(STORAGE_ADMIN_PWD_KEY);
+        if (saved && saved.length >= 4) {
+          adminPasswordCache = saved;
+          return saved;
+        }
+      } catch (e) {
+        // 忽略沙盒 localStorage 限制
+      }
+      adminPasswordCache = "8888";
+      return "8888";
+    }
+
+    window.openAdminModal = function () {
+      SoundFX.click();
+      // 每次開啟後台都重置驗證狀態，確保重新登入必輸入密碼
+      adminAuthenticated = false;
+      adminSelectedRoomCode = currentRoomCode;
+
+      const modal = document.getElementById("admin-modal");
+      const loginView = document.getElementById("admin-login-view");
+      const dashView = document.getElementById("admin-dashboard-view");
+      const pwdInput = document.getElementById("admin-password-input");
+      const errEl = document.getElementById("admin-login-error");
+
+      if (loginView) loginView.classList.remove("hidden");
+      if (dashView) dashView.classList.add("hidden");
+      if (errEl) errEl.classList.add("hidden");
+      if (pwdInput) pwdInput.value = "";
+      if (modal) modal.classList.remove("hidden");
+
+      setTimeout(() => {
+        if (pwdInput) pwdInput.focus();
+      }, 60);
+    };
+
+    window.closeAdminModal = function () {
+      SoundFX.click();
+      adminAuthenticated = false;
+      const modal = document.getElementById("admin-modal");
+      const loginView = document.getElementById("admin-login-view");
+      const dashView = document.getElementById("admin-dashboard-view");
+      const pwdInput = document.getElementById("admin-password-input");
+
+      if (pwdInput) pwdInput.value = "";
+      if (loginView) loginView.classList.remove("hidden");
+      if (dashView) dashView.classList.add("hidden");
+      if (modal) modal.classList.add("hidden");
+    };
+
+    window.verifyAdminPassword = function () {
+      SoundFX.click();
+      const pwdInput = document.getElementById("admin-password-input");
+      const errEl = document.getElementById("admin-login-error");
+      const entered = pwdInput ? pwdInput.value : "";
+      const expected = getStoredAdminPassword();
+
+      if (entered === expected) {
+        adminAuthenticated = true;
+        if (pwdInput) pwdInput.value = "";
+        if (errEl) errEl.classList.add("hidden");
+        document.getElementById("admin-login-view").classList.add("hidden");
+        document.getElementById("admin-dashboard-view").classList.remove("hidden");
+        renderAdminDashboard();
+      } else {
+        if (errEl) {
+          errEl.textContent = "❌ 密碼錯誤，請重新輸入！";
+          errEl.classList.remove("hidden");
+        }
+      }
+    };
+
+    function showAdminToast(msg) {
+      const toast = document.getElementById("admin-toast");
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.remove("hidden");
+      setTimeout(() => toast.classList.add("hidden"), 3200);
+    }
+
+    window.generateRandomRoomCode = function () {
+      SoundFX.click();
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      let code = "YM";
+      for (let i = 0; i < 4; i++) {
+        code += chars[Math.floor(Math.random() * chars.length)];
+      }
+      const inp = document.getElementById("admin-new-room-code");
+      if (inp) inp.value = code;
+    };
+
+    window.createAdminRoom = async function () {
+      SoundFX.click();
+      const nameInp = document.getElementById("admin-new-room-name");
+      const codeInp = document.getElementById("admin-new-room-code");
+      const rawName = nameInp ? nameInp.value.trim() : "";
+      const rawCode = codeInp ? codeInp.value.trim() : "";
+
+      if (!rawCode) {
+        showAdminToast("⚠️ 請輸入或隨機產生房間連線碼！");
+        return;
+      }
+
+      const code = normalizeRoomCode(rawCode);
+      const roomName = rawName || `實驗室 ${code}`;
+      await persistRoomToCloudAndLocal({
+        code,
+        name: roomName,
+        createdAt: Date.now()
+      });
+
+      adminSelectedRoomCode = code;
+      if (nameInp) nameInp.value = "";
+      if (codeInp) codeInp.value = "";
+
+      renderRoomUI();
+      renderAdminDashboard();
+      showAdminToast(`✓ 已建立房間「${roomName}」（連線碼：${code}）`);
+    };
+
+    window.onAdminRoomSelectChange = function () {
+      const sel = document.getElementById("admin-room-select");
+      if (sel) {
+        adminSelectedRoomCode = normalizeRoomCode(sel.value);
+        renderAdminDashboard();
+      }
+    };
+
+    window.deleteAdminRoom = async function () {
+      SoundFX.click();
+      if (adminSelectedRoomCode === DEFAULT_ROOM_CODE) return;
+      const targetCode = adminSelectedRoomCode;
+      const targetName = getRoomName(targetCode);
+
+      allCloudRooms.delete(targetCode);
+      saveLocalRoomsBackup();
+
+      // 刪除該房間下的使用者紀錄
+      const toDeleteIds = [];
+      allCloudRecords.forEach((rec, docId) => {
+        if (normalizeRoomCode(rec.roomCode) === targetCode) {
+          toDeleteIds.push(docId);
+        }
+      });
+      toDeleteIds.forEach(id => allCloudRecords.delete(id));
+      saveLocalProfilesBackup();
+
+      if (isCloudConnected && db && currentAuthUid) {
+        try {
+          await deleteDoc(doc(db, "artifacts", activeAppId, "public", "data", COLLECTION_ROOMS, targetCode));
+          for (const id of toDeleteIds) {
+            await deleteDoc(doc(db, "artifacts", activeAppId, "public", "data", COLLECTION_LEADERBOARD, id));
+          }
+        } catch (e) {
+          // 忽略雲端刪除異常
+        }
+      }
+
+      if (currentRoomCode === targetCode) {
+        currentRoomCode = DEFAULT_ROOM_CODE;
+        try {
+          localStorage.setItem(STORAGE_ACTIVE_ROOM_KEY, currentRoomCode);
+        } catch (e) {}
+      }
+
+      adminSelectedRoomCode = DEFAULT_ROOM_CODE;
+      renderRoomUI();
+      renderUserBarAndStats();
+      renderLeaderboard("home-leaderboard-list");
+      renderLeaderboard("result-leaderboard-list");
+      renderAdminDashboard();
+      showAdminToast(`🗑️ 已刪除房間「${targetName}」`);
+    };
+
+    window.copyRoomJoinCode = function () {
+      SoundFX.click();
+      copyTextFallback(adminSelectedRoomCode);
+      showAdminToast(`📋 已複製房間連線碼：${adminSelectedRoomCode}`);
+    };
+
+    window.copyRoomJoinUrl = function () {
+      SoundFX.click();
+      const baseUrl = window.location.href.split("?")[0].split("#")[0];
+      const joinUrl = `${baseUrl}?room=${encodeURIComponent(adminSelectedRoomCode)}`;
+      copyTextFallback(joinUrl);
+      showAdminToast(`🔗 已複製「${getRoomName(adminSelectedRoomCode)}」學生加入網址！`);
+    };
+
+    window.adminAddUsersToRoom = async function () {
+      SoundFX.click();
+      const inp = document.getElementById("admin-add-users-input");
+      const raw = inp ? inp.value.trim() : "";
+      if (!raw) return;
+
+      const names = raw
+        .split(/[,，、\n\r]+/)
+        .map(s => s.trim().slice(0, 16))
+        .filter(Boolean);
+
+      if (names.length === 0) return;
+
+      for (const name of names) {
+        await ensureUserRecord(adminSelectedRoomCode, name);
+      }
+
+      if (inp) inp.value = "";
+      renderUserBarAndStats();
+      renderLeaderboard("home-leaderboard-list");
+      renderLeaderboard("result-leaderboard-list");
+      renderAdminDashboard();
+      showAdminToast(`✓ 已於「${getRoomName(adminSelectedRoomCode)}」新增 ${names.length} 位使用者`);
+    };
+
+    window.adminDeleteUser = async function (docId) {
+      SoundFX.click();
+      const rec = allCloudRecords.get(docId);
+      if (!rec) return;
+
+      allCloudRecords.delete(docId);
+      saveLocalProfilesBackup();
+
+      if (isCloudConnected && db && currentAuthUid) {
+        try {
+          await deleteDoc(doc(db, "artifacts", activeAppId, "public", "data", COLLECTION_LEADERBOARD, docId));
+        } catch (e) {
+          // 忽略
+        }
+      }
+
+      renderUserBarAndStats();
+      renderLeaderboard("home-leaderboard-list");
+      renderLeaderboard("result-leaderboard-list");
+      renderAdminDashboard();
+      showAdminToast(`🗑️ 已移除使用者「${rec.name}」`);
+    };
+
+    window.setAdminScoreScope = function (scope) {
+      SoundFX.click();
+      adminScoreScope = scope === "all" ? "all" : "room";
+      const btnRoom = document.getElementById("admin-scope-room");
+      const btnAll = document.getElementById("admin-scope-all");
+      if (btnRoom && btnAll) {
+        if (adminScoreScope === "room") {
+          btnRoom.className = "px-2.5 py-1 rounded-md bg-amber-400/25 text-amber-200";
+          btnAll.className = "px-2.5 py-1 rounded-md text-slate-400 hover:text-white";
+        } else {
+          btnAll.className = "px-2.5 py-1 rounded-md bg-amber-400/25 text-amber-200";
+          btnRoom.className = "px-2.5 py-1 rounded-md text-slate-400 hover:text-white";
+        }
+      }
+      renderAdminDashboard();
+    };
+
+    function renderAdminDashboard() {
+      if (!adminAuthenticated) return;
+
+      // 1. 更新房間下拉選單（管理者後台保留連線碼方便老師管理）
+      const sel = document.getElementById("admin-room-select");
+      if (sel) {
+        const rooms = Array.from(allCloudRooms.values());
+        sel.innerHTML = rooms
+          .map(r => {
+            const selected = normalizeRoomCode(r.code) === adminSelectedRoomCode ? "selected" : "";
+            return `<option value="${escapeHTML(r.code)}" ${selected}>${escapeHTML(r.name)}（連線碼：${escapeHTML(r.code)}）</option>`;
+          })
+          .join("");
+      }
+
+      const delRoomBtn = document.getElementById("btn-admin-del-room");
+      if (delRoomBtn) {
+        if (adminSelectedRoomCode !== DEFAULT_ROOM_CODE) {
+          delRoomBtn.classList.remove("hidden");
+        } else {
+          delRoomBtn.classList.add("hidden");
+        }
+      }
+
+      // 2. 更新目前選取房間的使用者標籤清單
+      const roomUsers = Array.from(allCloudRecords.values()).filter(
+        r => normalizeRoomCode(r.roomCode) === adminSelectedRoomCode
+      );
+      const countEl = document.getElementById("admin-room-user-count");
+      if (countEl) {
+        countEl.textContent = `目前房間共 ${roomUsers.length} 位使用者`;
+      }
+
+      const pillsEl = document.getElementById("admin-room-users-pills");
+      if (pillsEl) {
+        if (roomUsers.length === 0) {
+          pillsEl.innerHTML = `<span class="text-xs text-slate-500">尚無使用者，請於上方輸入姓名新增或等待學生加入房間。</span>`;
+        } else {
+          pillsEl.innerHTML = roomUsers
+            .map(u => {
+              const safeId = u.docId.replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+              return `
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-950 border border-slate-700 text-xs text-slate-200">
+                  <span>${escapeHTML(u.name)}</span>
+                  <button type="button" onclick="adminDeleteUser('${safeId}')" title="刪除此使用者" class="text-rose-400 hover:text-rose-300 font-black">✕</button>
+                </span>
+              `;
+            })
+            .join("");
+        }
+      }
+
+      // 3. 更新即時成績監控表格
+      const searchVal = (document.getElementById("admin-search-input")?.value || "").trim().toLowerCase();
+      let rows = Array.from(allCloudRecords.values());
+      if (adminScoreScope === "room") {
+        rows = rows.filter(r => normalizeRoomCode(r.roomCode) === adminSelectedRoomCode);
+      }
+      if (searchVal) {
+        rows = rows.filter(r => {
+          const rName = getRoomName(r.roomCode).toLowerCase();
+          return (
+            String(r.name || "").toLowerCase().includes(searchVal) ||
+            rName.includes(searchVal)
+          );
+        });
+      }
+
+      rows.sort((a, b) => (b.bestScore || 0) - (a.bestScore || 0) || (b.totalScore || 0) - (a.totalScore || 0));
+
+      const tbody = document.getElementById("admin-scores-tbody");
+      if (tbody) {
+        if (rows.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="8" class="py-4 px-3 text-center text-slate-500">尚無符合條件的使用者成績紀錄</td></tr>`;
+        } else {
+          tbody.innerHTML = rows
+            .map((r, idx) => {
+              const acc = r.totalAnswered > 0 ? Math.round((r.totalCorrect / r.totalAnswered) * 100) : 0;
+              const safeId = r.docId.replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+              return `
+                <tr class="hover:bg-slate-800/50">
+                  <td class="py-2 px-3 font-tech font-bold text-cyan-300">#${idx + 1}</td>
+                  <td class="py-2 px-3 text-pink-200 font-bold">${escapeHTML(getRoomName(r.roomCode))}</td>
+                  <td class="py-2 px-3 text-white font-black">${escapeHTML(r.name)}</td>
+                  <td class="py-2 px-3 text-right font-tech text-yellow-300 font-bold">${(r.bestScore || 0).toLocaleString()}</td>
+                  <td class="py-2 px-3 text-right font-tech text-slate-200">${(r.totalScore || 0).toLocaleString()}</td>
+                  <td class="py-2 px-3 text-right text-slate-300">${r.gamesPlayed || 0}</td>
+                  <td class="py-2 px-3 text-right text-emerald-300 font-bold">${acc}%</td>
+                  <td class="py-2 px-3 text-center">
+                    <button type="button" onclick="adminDeleteUser('${safeId}')" class="px-2 py-0.5 rounded bg-rose-500/20 border border-rose-400/50 text-rose-300 hover:bg-rose-500/30 text-[11px] font-bold">
+                      刪除
+                    </button>
+                  </td>
+                </tr>
+              `;
+            })
+            .join("");
+        }
+      }
+    }
+
+    window.exportAdminCsv = function () {
+      SoundFX.click();
+      let rows = Array.from(allCloudRecords.values());
+      if (adminScoreScope === "room") {
+        rows = rows.filter(r => normalizeRoomCode(r.roomCode) === adminSelectedRoomCode);
+      }
+      rows.sort((a, b) => (b.bestScore || 0) - (a.bestScore || 0));
+
+      const header = ["排名", "房間名稱", "使用者姓名", "單局最高分", "累計總分", "遊玩局數", "正確率(%)"];
+      const csvLines = [header.join(",")];
+      rows.forEach((r, idx) => {
+        const acc = r.totalAnswered > 0 ? Math.round((r.totalCorrect / r.totalAnswered) * 100) : 0;
+        const line = [
+          idx + 1,
+          `"${getRoomName(r.roomCode).replace(/"/g, '""')}"`,
+          `"${String(r.name || "").replace(/"/g, '""')}"`,
+          r.bestScore || 0,
+          r.totalScore || 0,
+          r.gamesPlayed || 0,
+          acc
+        ];
+        csvLines.push(line.join(","));
+      });
+
+      const blob = new Blob(["\uFEFF" + csvLines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `陽明電解王成績表_${getRoomName(adminSelectedRoomCode)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showAdminToast("📥 已匯出 CSV 成績表！");
+    };
+
+    window.updateAdminPassword = function () {
+      SoundFX.click();
+      const inp = document.getElementById("admin-new-pwd-input");
+      const newPwd = inp ? inp.value.trim() : "";
+      if (newPwd.length < 4) {
+        showAdminToast("⚠️ 新密碼長度至少需要 4 碼！");
+        return;
+      }
+
+      adminPasswordCache = newPwd;
+      try {
+        localStorage.setItem(STORAGE_ADMIN_PWD_KEY, newPwd);
+      } catch (e) {
+        // 忽略沙盒 localStorage 限制
+      }
+
+      if (inp) inp.value = "";
+      const popup = document.getElementById("pwd-updated-popup");
+      if (popup) popup.classList.remove("hidden");
+    };
+
+    window.closePwdUpdatedPopup = function () {
+      SoundFX.click();
+      const popup = document.getElementById("pwd-updated-popup");
+      if (popup) popup.classList.add("hidden");
+    };
+
+    /* =========================================================================
+     * 11. 雲端資料庫（Firebase）設定與學生自動連線初始化
+     * ========================================================================= */
+    function copyTextFallback(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+      } catch (e) {
+        // 忽略
+      }
+      document.body.removeChild(ta);
+    }
+
+    function parseLooseFirebaseConfig(rawText) {
+      const cleaned = String(rawText || "").trim();
+      if (!cleaned) return null;
+      try {
+        return JSON.parse(cleaned);
+      } catch (e) {
+        // 支援直接貼上 JS 物件字面量（無雙引號的 key）
+        const extract = key => {
+          const regex = new RegExp(`["']?${key}["']?\\s*:\\s*["']([^"']+)["']`);
+          const m = cleaned.match(regex);
+          return m ? m[1] : null;
+        };
+        const apiKey = extract("apiKey");
+        const projectId = extract("projectId");
+        const appId = extract("appId");
+        if (!apiKey || !projectId) return null;
+        return {
+          apiKey,
+          authDomain: extract("authDomain") || `${projectId}.firebaseapp.com`,
+          projectId,
+          storageBucket: extract("storageBucket") || `${projectId}.firebasestorage.app`,
+          messagingSenderId: extract("messagingSenderId") || "",
+          appId: appId || "",
+          measurementId: extract("measurementId") || ""
+        };
+      }
+    }
+
+    function resolveFirebaseSetup() {
+      // 1. 網址參數 ?fb=...（分享連結帶入）
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const fbParam = params.get("fb");
+        if (fbParam) {
+          const decoded = JSON.parse(decodeURIComponent(escape(atob(fbParam))));
+          if (decoded && decoded.config && decoded.config.apiKey) {
+            return { appId: decoded.appId || CUSTOM_APP_ID, config: decoded.config, source: "url" };
+          }
+        }
+      } catch (e) {
+        // 忽略 URL 解析錯誤
+      }
+
       // 2. 執行期手動套用的設定
       if (runtimeCustomSetup && runtimeCustomSetup.config && runtimeCustomSetup.config.apiKey) {
         return { ...runtimeCustomSetup, source: "runtime" };
@@ -1058,50 +3289,485 @@ service cloud.firestore {
       }
 
       // 5. 平台環境內建的 __firebase_config
-// ... existing code ... -->
+      if (typeof __firebase_config !== "undefined" && __firebase_config) {
+        try {
+          const envConfig = JSON.parse(__firebase_config);
+          const envAppId = typeof __app_id !== "undefined" ? __app_id : CUSTOM_APP_ID;
+          return { appId: envAppId, config: envConfig, source: "env" };
+        } catch (e) {
+          // 忽略
+        }
+      }
+
+      return null;
+    }
+
+    function updateDbStatusUI(statusMsg, connected) {
+      isCloudConnected = connected;
+      const statusText = document.getElementById("db-status-text");
+      if (statusText) {
+        statusText.textContent = statusMsg;
+        statusText.className = connected ? "text-emerald-300" : "text-amber-300";
+      }
+      const badge = document.getElementById("db-room-badge");
+      if (badge) {
+        badge.textContent = `AppID: ${activeAppId}`;
+      }
+      const navBtn = document.getElementById("btn-db-config");
+      if (navBtn) {
+        navBtn.textContent = connected ? "🟢 已連線" : "⚙️ 連線設定";
+      }
+    }
+
+    async function initCloudSync() {
+      const setup = resolveFirebaseSetup();
+      if (!setup || !setup.config || !setup.config.apiKey) {
+        updateDbStatusUI("單機模式（尚未設定雲端金鑰）", false);
+        return;
+      }
+
+      activeAppId = setup.appId || CUSTOM_APP_ID;
+      const textarea = document.getElementById("db-config-textarea");
+      if (textarea && !textarea.value.trim()) {
+        textarea.value = JSON.stringify(setup.config, null, 2);
+      }
+      const roomInput = document.getElementById("db-room-input");
+      if (roomInput) {
+        roomInput.value = activeAppId;
+      }
+
+      try {
+        if (unsubscribeLeaderboard) {
+          unsubscribeLeaderboard();
+          unsubscribeLeaderboard = null;
+        }
+        if (unsubscribeRooms) {
+          unsubscribeRooms();
+          unsubscribeRooms = null;
+        }
+
+        const appInstanceName = `ym_electro_${setup.config.projectId}_${Date.now()}`;
+        const app = initializeApp(setup.config, appInstanceName);
+        auth = getAuth(app);
+        db = getFirestore(app);
+
+        if (typeof __initial_auth_token !== "undefined" && __initial_auth_token && setup.source === "env") {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+
+        onAuthStateChanged(auth, async user => {
+          if (!user) return;
+          currentAuthUid = user.uid;
+          updateDbStatusUI(`已自動連線 (${setup.config.projectId})`, true);
+
+          const activeName = getActiveUsername();
+          await ensureUserRecord(currentRoomCode, activeName);
+          renderUserBarAndStats();
+
           // 監聽全體調度員戰績
           const lbQuery = query(collection(db, "artifacts", activeAppId, "public", "data", COLLECTION_LEADERBOARD));
-          unsubscribeLeaderboard = onSnapshot(lbQuery, snapshot => {
-            snapshot.forEach(docSnap => {
-              const data = docSnap.data();
-              if (data && data.name) {
-                const docId = data.docId || docSnap.id;
-                allCloudRecords.set(docId, {
-                  ...data,
-                  docId,
-                  roomCode: normalizeRoomCode(data.roomCode || DEFAULT_ROOM_CODE)
-                });
-              }
-            });
-            saveLocalProfilesBackup();
-            renderUserBarAndStats();
-            renderLeaderboard("home-leaderboard-list");
-            renderLeaderboard("result-leaderboard-list");
-            if (adminAuthenticated) renderAdminDashboard();
-          }, err => {
-            updateDbStatusUI("已連線專案，請確認 Firestore 讀寫規則已發佈", false);
-          });
+          unsubscribeLeaderboard = onSnapshot(
+            lbQuery,
+            snapshot => {
+              snapshot.forEach(docSnap => {
+                const data = docSnap.data();
+                if (data && data.name) {
+                  const docId = data.docId || docSnap.id;
+                  allCloudRecords.set(docId, {
+                    ...data,
+                    docId,
+                    roomCode: normalizeRoomCode(data.roomCode || DEFAULT_ROOM_CODE)
+                  });
+                }
+              });
+              saveLocalProfilesBackup();
+              renderUserBarAndStats();
+              renderLeaderboard("home-leaderboard-list");
+              renderLeaderboard("result-leaderboard-list");
+              if (adminAuthenticated) renderAdminDashboard();
+            },
+            () => {
+              updateDbStatusUI("已連線專案，請確認 Firestore 讀寫規則已發佈", false);
+            }
+          );
 
           // 監聽房間列表
           const roomsQuery = query(collection(db, "artifacts", activeAppId, "public", "data", COLLECTION_ROOMS));
-          unsubscribeRooms = onSnapshot(roomsQuery, snapshot => {
-            snapshot.forEach(docSnap => {
-              const data = docSnap.data();
-              if (data && data.code) {
-                const code = normalizeRoomCode(data.code);
-                allCloudRooms.set(code, {
-                  code,
-                  name: data.name || `實驗室 ${code}`,
-                  createdAt: data.createdAt || Date.now()
-                });
-              }
-            });
-            saveLocalRoomsBackup();
-            renderRoomUI();
-            if (adminAuthenticated) renderAdminDashboard();
-          }, err => {
-            // 忽略房間監聽權限警告，保留本機大廳
-          });
+          unsubscribeRooms = onSnapshot(
+            roomsQuery,
+            snapshot => {
+              snapshot.forEach(docSnap => {
+                const data = docSnap.data();
+                if (data && data.code) {
+                  const code = normalizeRoomCode(data.code);
+                  allCloudRooms.set(code, {
+                    code,
+                    name: data.name || `實驗室 ${code}`,
+                    createdAt: data.createdAt || Date.now()
+                  });
+                }
+              });
+              saveLocalRoomsBackup();
+              renderRoomUI();
+              if (adminAuthenticated) renderAdminDashboard();
+            },
+            () => {
+              // 忽略房間監聽權限警告，保留本機大廳
+            }
+          );
         });
       } catch (err) {
-// ... existing code ... -->
+        updateDbStatusUI("連線失敗，請檢查金鑰或網路", false);
+      }
+    }
+
+    window.openDbConfigModal = function () {
+      SoundFX.click();
+      const modal = document.getElementById("db-config-modal");
+      const msgEl = document.getElementById("db-modal-msg");
+      if (msgEl) msgEl.classList.add("hidden");
+      if (modal) modal.classList.remove("hidden");
+    };
+
+    window.closeDbConfigModal = function () {
+      SoundFX.click();
+      const modal = document.getElementById("db-config-modal");
+      if (modal) modal.classList.add("hidden");
+    };
+
+    function showDbModalMessage(text, isOk = true) {
+      const msgEl = document.getElementById("db-modal-msg");
+      if (!msgEl) return;
+      msgEl.textContent = text;
+      msgEl.className = `p-2.5 rounded-xl text-xs font-bold text-center ${
+        isOk
+          ? "bg-emerald-950/80 border border-emerald-400/50 text-emerald-200"
+          : "bg-rose-950/80 border border-rose-400/50 text-rose-200"
+      }`;
+      msgEl.classList.remove("hidden");
+    }
+
+    window.applyDbConfigFromModal = async function () {
+      SoundFX.click();
+      const rawConfig = document.getElementById("db-config-textarea")?.value || "";
+      const appIdVal = (document.getElementById("db-room-input")?.value || "").trim() || CUSTOM_APP_ID;
+      const parsed = parseLooseFirebaseConfig(rawConfig);
+
+      if (!parsed || !parsed.apiKey) {
+        showDbModalMessage("❌ 無法解析 firebaseConfig，請確認包含 apiKey 與 projectId！", false);
+        return;
+      }
+
+      runtimeCustomSetup = { appId: appIdVal, config: parsed };
+      try {
+        localStorage.setItem(STORAGE_CUSTOM_FB_KEY, JSON.stringify(runtimeCustomSetup));
+      } catch (e) {}
+
+      showDbModalMessage("⏳ 正在測試雲端資料庫連線...", true);
+      await initCloudSync();
+      showDbModalMessage(`✓ 已套用專案 ${parsed.projectId} 並啟動同步！`, true);
+    };
+
+    window.copyStudentShareUrl = function () {
+      SoundFX.click();
+      const rawConfig = document.getElementById("db-config-textarea")?.value || "";
+      const appIdVal = (document.getElementById("db-room-input")?.value || "").trim() || CUSTOM_APP_ID;
+      const parsed = parseLooseFirebaseConfig(rawConfig) || CUSTOM_FIREBASE_CONFIG;
+
+      const payload = btoa(unescape(encodeURIComponent(JSON.stringify({ appId: appIdVal, config: parsed }))));
+      const baseUrl = window.location.href.split("?")[0].split("#")[0];
+      const shareUrl = `${baseUrl}?fb=${encodeURIComponent(payload)}`;
+      copyTextFallback(shareUrl);
+      showDbModalMessage("🔗 已複製學生專用連線網址！學生開啟即自動同步。", true);
+    };
+
+    window.copyCodeConfigSnippet = function () {
+      SoundFX.click();
+      const rawConfig = document.getElementById("db-config-textarea")?.value || "";
+      const appIdVal = (document.getElementById("db-room-input")?.value || "").trim() || CUSTOM_APP_ID;
+      const parsed = parseLooseFirebaseConfig(rawConfig) || CUSTOM_FIREBASE_CONFIG;
+
+      const snippet = `const CUSTOM_APP_ID = ${JSON.stringify(appIdVal)};\nconst CUSTOM_FIREBASE_CONFIG = ${JSON.stringify(parsed, null, 2)};`;
+      copyTextFallback(snippet);
+      showDbModalMessage("📋 已複製程式碼設定區塊！", true);
+    };
+
+    /* =========================================================================
+     * 12. 寫實實驗室電解槽 Canvas 動畫引擎
+     * ========================================================================= */
+    const bubbles = [];
+    let animTick = 0;
+
+    function resizeElectroCanvas() {
+      const container = document.getElementById("canvas-container");
+      const canvas = document.getElementById("electro-canvas");
+      if (!container || !canvas) return;
+      const rect = container.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) return;
+
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.floor(rect.width * dpr);
+      canvas.height = Math.floor(rect.height * dpr);
+      const ctx = canvas.getContext("2d");
+      if (ctx) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function drawSingleElectrode(ctx, x, y, w, h, isAnode, dissolve, plateColor, isCompact) {
+      ctx.save();
+      const drawH = dissolve ? h * (0.88 + Math.sin(animTick * 0.08) * 0.04) : h;
+
+      // 電極本體金屬質感漸層
+      const grad = ctx.createLinearGradient(x, y, x + w, y);
+      grad.addColorStop(0, "#334155");
+      grad.addColorStop(0.5, "#64748b");
+      grad.addColorStop(1, "#1e293b");
+      ctx.fillStyle = grad;
+      ctx.fillRect(x, y, w, drawH);
+
+      // 陰極電鍍金屬層
+      if (!isAnode && plateColor) {
+        ctx.fillStyle = plateColor;
+        ctx.fillRect(x - 2, y + drawH * 0.25, w + 4, drawH * 0.75);
+      }
+
+      // 電極極性標記
+      ctx.fillStyle = isAnode ? "#f472b6" : "#22d3ee";
+      ctx.font = `bold ${isCompact ? 10 : 12}px Orbitron, sans-serif`;
+      ctx.textAlign = "center";
+      ctx.fillText(isAnode ? "+ 陽極" : "- 陰極", x + w / 2, y - (isCompact ? 4 : 7));
+      ctx.restore();
+    }
+
+    function drawLeadWire(ctx, x1, y1, x2, y2, color, reverseFlow) {
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(x1, y2);
+      ctx.lineTo(x2, y2);
+      ctx.stroke();
+
+      // 電子流光點動畫
+      const t = ((animTick * 0.025) % 1 + 1) % 1;
+      const ratio = reverseFlow ? 1 - t : t;
+      const totalLen = Math.abs(y2 - y1) + Math.abs(x2 - x1);
+      const dist = ratio * totalLen;
+      const vLen = Math.abs(y2 - y1);
+
+      let px = x1;
+      let py = y1;
+      if (dist <= vLen) {
+        py = y1 + (y2 > y1 ? dist : -dist);
+      } else {
+        py = y2;
+        const hDist = dist - vLen;
+        px = x1 + (x2 > x1 ? hDist : -hDist);
+      }
+
+      ctx.fillStyle = "#fef08a";
+      ctx.beginPath();
+      ctx.arc(px, py, 3, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function renderElectroCellFrame() {
+      animTick++;
+      const canvas = document.getElementById("electro-canvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+
+      const rect = canvas.getBoundingClientRect();
+      const W = rect.width;
+      const H = rect.height;
+      if (W <= 0 || H <= 0) return;
+
+      const isCompact = H < 160;
+      const q = gameState.questions[gameState.currentIndex] || QUESTION_BANK[0];
+      const vis = q.visual || {
+        liquidColor: "rgba(56, 189, 248, 0.28)",
+        anodeGas: "#38bdf8",
+        cathodeGas: "#f472b6",
+        cathodePlate: null,
+        anodeDissolve: false
+      };
+
+      ctx.clearRect(0, 0, W, H);
+
+      // 背景實驗室網格
+      ctx.fillStyle = "#040814";
+      ctx.fillRect(0, 0, W, H);
+
+      // 直流電源供應器
+      const psuW = isCompact ? 86 : 120;
+      const psuH = isCompact ? 22 : 34;
+      const psuX = (W - psuW) / 2;
+      const psuY = isCompact ? 4 : 10;
+
+      ctx.fillStyle = "#0f172a";
+      ctx.strokeStyle = "#38bdf8";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.roundRect(psuX, psuY, psuW, psuH, 6);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = "#e2e8f0";
+      ctx.font = `bold ${isCompact ? 9 : 11}px Orbitron, sans-serif`;
+      ctx.textAlign = "center";
+      ctx.fillText("DC 12.0V", W / 2, psuY + (isCompact ? 14 : 21));
+
+      // 玻璃燒杯
+      const beakerW = Math.min(W * 0.68, isCompact ? 240 : 320);
+      const beakerH = H - (isCompact ? 34 : 68);
+      const beakerX = (W - beakerW) / 2;
+      const beakerY = isCompact ? 28 : 54;
+
+      // 溶液
+      const liqTop = beakerY + beakerH * 0.22;
+      const liqH = beakerH * 0.78;
+      ctx.fillStyle = vis.liquidColor;
+      ctx.fillRect(beakerX + 2, liqTop, beakerW - 4, liqH - 2);
+
+      // 液面波紋
+      ctx.strokeStyle = "rgba(255,255,255,0.35)";
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      for (let x = beakerX + 2; x <= beakerX + beakerW - 2; x += 6) {
+        const wy = liqTop + Math.sin(x * 0.08 + animTick * 0.08) * 1.5;
+        if (x === beakerX + 2) ctx.moveTo(x, wy);
+        else ctx.lineTo(x, wy);
+      }
+      ctx.stroke();
+
+      // 電極位置（左：陽極 +，右：陰極 -）
+      const elecW = isCompact ? 12 : 18;
+      const elecH = beakerH * 0.72;
+      const elecY = beakerY + beakerH * 0.12;
+      const anodeX = beakerX + beakerW * 0.25 - elecW / 2;
+      const cathodeX = beakerX + beakerW * 0.75 - elecW / 2;
+
+      // 導線連接電源與電極
+      drawLeadWire(ctx, anodeX + elecW / 2, elecY, psuX + 8, psuY + psuH / 2, "#f472b6", false);
+      drawLeadWire(ctx, cathodeX + elecW / 2, elecY, psuX + psuW - 8, psuY + psuH / 2, "#22d3ee", true);
+
+      drawSingleElectrode(ctx, anodeX, elecY, elecW, elecH, true, vis.anodeDissolve, null, isCompact);
+      drawSingleElectrode(ctx, cathodeX, elecY, elecW, elecH, false, false, vis.cathodePlate, isCompact);
+
+      // 產生氣泡粒子
+      if (vis.anodeGas && animTick % 5 === 0) {
+        bubbles.push({
+          x: anodeX + elecW / 2 + (Math.random() - 0.5) * (elecW + 6),
+          y: elecY + elecH * (0.4 + Math.random() * 0.5),
+          r: (isCompact ? 1.5 : 2.3) + Math.random() * 1.5,
+          vy: 0.7 + Math.random() * 0.7,
+          color: vis.anodeGas
+        });
+      }
+      if (vis.cathodeGas && animTick % 5 === 0) {
+        bubbles.push({
+          x: cathodeX + elecW / 2 + (Math.random() - 0.5) * (elecW + 6),
+          y: elecY + elecH * (0.4 + Math.random() * 0.5),
+          r: (isCompact ? 1.5 : 2.3) + Math.random() * 1.5,
+          vy: 0.7 + Math.random() * 0.7,
+          color: vis.cathodeGas
+        });
+      }
+
+      for (let i = bubbles.length - 1; i >= 0; i--) {
+        const b = bubbles[i];
+        b.y -= b.vy;
+        b.x += Math.sin(animTick * 0.1 + i) * 0.25;
+        if (b.y <= liqTop) {
+          bubbles.splice(i, 1);
+          continue;
+        }
+        ctx.fillStyle = b.color;
+        ctx.beginPath();
+        ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // 燒杯外框與刻度
+      ctx.strokeStyle = "rgba(148, 163, 184, 0.75)";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(beakerX, beakerY);
+      ctx.lineTo(beakerX, beakerY + beakerH);
+      ctx.lineTo(beakerX + beakerW, beakerY + beakerH);
+      ctx.lineTo(beakerX + beakerW, beakerY);
+      ctx.stroke();
+    }
+
+    function startCanvasAnimationLoop() {
+      function loop() {
+        const gameScreen = document.getElementById("screen-game");
+        if (gameScreen && !gameScreen.classList.contains("hidden")) {
+          renderElectroCellFrame();
+        }
+        requestAnimationFrame(loop);
+      }
+      requestAnimationFrame(loop);
+    }
+
+    /* =========================================================================
+     * 13. 啟動初始化
+     * ========================================================================= */
+    window.addEventListener("resize", resizeElectroCanvas);
+
+    window.onload = async function () {
+      loadLocalBackupData();
+
+      // 檢查網址是否帶有 ?room=CODE 參數（學生透過老師分享連結進入）
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const urlRoom = params.get("room");
+        if (urlRoom) {
+          const code = normalizeRoomCode(urlRoom);
+          if (!allCloudRooms.has(code)) {
+            allCloudRooms.set(code, {
+              code,
+              name: `實驗室 ${code}`,
+              createdAt: Date.now()
+            });
+            saveLocalRoomsBackup();
+          }
+          currentRoomCode = code;
+          try {
+            localStorage.setItem(STORAGE_ACTIVE_ROOM_KEY, currentRoomCode);
+          } catch (e) {}
+        }
+      } catch (e) {}
+
+      // 支援 Enter 快捷鍵
+      document.getElementById("room-code-input")?.addEventListener("keydown", e => {
+        if (e.key === "Enter") joinRoomByCode();
+      });
+      document.getElementById("username-input")?.addEventListener("keydown", e => {
+        if (e.key === "Enter") applyCustomUsername(false);
+      });
+      document.getElementById("admin-password-input")?.addEventListener("keydown", e => {
+        if (e.key === "Enter") verifyAdminPassword();
+      });
+      document.getElementById("admin-new-pwd-input")?.addEventListener("keydown", e => {
+        if (e.key === "Enter") updateAdminPassword();
+      });
+
+      const activeName = getActiveUsername();
+      await ensureUserRecord(currentRoomCode, activeName);
+
+      renderRoomUI();
+      renderUserBarAndStats();
+      renderLeaderboard("home-leaderboard-list");
+      renderLeaderboard("result-leaderboard-list");
+
+      await initCloudSync();
+      startCanvasAnimationLoop();
+    };
+  </script>
+</body>
+</html>
